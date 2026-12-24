@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-24T00:22:49.120Z",
+  "generatedAt": "2026-12-24T00:44:16.811Z",
   "title": "Design System: Khanh N. Trinh",
   "extensions": {
     "colorMeta": {
@@ -303,6 +303,7 @@
     "donts": [
       "**Don't** put a slogan or eyebrow label above or in place of the name on the home page.",
       "**Don't** add a second coral-filled element to a screen.",
+      "**Don't** let the open phone menu show the page through it; it is solid `page` colour while open.",
       "**Don't** hide the portrait or sonar artwork on phones; without them the first screen is only text on black.",
       "**Don't** add drop shadows, glows or card stacks; this system is flat.",
       "**Don't** reintroduce the legacy light neumorphic `.btn` or the card styles in `experience/_components/styles/card.css` and `portfolio/_components/styles/card.css`; they belong to the old light theme.",

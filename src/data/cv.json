@@ -29,7 +29,8 @@
           "time": "October 2026 – Present",
           "location": "ERA Lab, University of South Florida",
           "content": [
-            "Research on 3D sonar detection using point clouds, sparse voxel attention, and fusion architectures."
+            "Research on 3D sonar detection using point clouds, sparse voxel attention, and fusion architectures.",
+            "Compared pretrained 3D encoders for diver detection; fine-tuning and data augmentation raised the validation score (AP3D@0.35) from 0.349 to about 0.57."
           ]
         }
       ]

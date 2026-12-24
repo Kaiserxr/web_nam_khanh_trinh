@@ -22,15 +22,24 @@ const Hero: React.FC = () => {
   return (
     <section className="relative isolate overflow-hidden bg-page">
       <div className="mx-auto grid min-h-[100svh] max-w-6xl content-center items-center gap-x-16 px-4 pb-16 pt-24 sm:px-6 sm:pt-28 lg:grid-cols-[minmax(0,1fr)_auto] lg:px-8">
-        <HeroPortrait className="mb-8 ml-2.5 lg:order-last lg:mb-0 lg:mr-8" />
+        <HeroPortrait className="mb-8 [@media(max-height:600px)]:mb-5 ml-2.5 lg:order-last lg:mb-0 lg:mr-8" />
 
         <div className="min-w-0">
           <h1 className="text-balance text-[clamp(2.75rem,8vw,5.5rem)] font-bold leading-[0.98] tracking-[-0.035em] text-off-black motion-safe:animate-rise">
             {site.name}
           </h1>
 
+          {site.hero.identity && (
+            <p
+              className="mt-3 text-sm font-medium text-cool-grey motion-safe:animate-rise sm:text-base"
+              style={delay(1)}
+            >
+              {site.hero.identity}
+            </p>
+          )}
+
           <p
-            className="mt-5 max-w-[34rem] text-lg leading-relaxed text-dark-grey motion-safe:animate-rise sm:text-xl"
+            className="mt-3 max-w-[34rem] text-lg leading-relaxed text-dark-grey motion-safe:animate-rise sm:text-xl"
             style={delay(1)}
           >
             {site.hero.intro}
@@ -38,7 +47,7 @@ const Hero: React.FC = () => {
 
           {site.hero.seeking && (
             <p
-              className="mt-6 max-w-[34rem] font-medium leading-snug text-off-black motion-safe:animate-rise"
+              className="mt-4 max-w-[34rem] font-medium leading-snug text-off-black motion-safe:animate-rise"
               style={delay(2)}
             >
               {site.hero.seeking}
@@ -88,7 +97,7 @@ const Hero: React.FC = () => {
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`group -my-1 inline-flex items-center gap-1.5 rounded-sm py-1 underline decoration-cool-grey/50 underline-offset-4 transition-colors hover:decoration-highlight-orange ${focusRing}`}
+                        className={`group -my-2.5 inline-flex min-h-11 items-center gap-1.5 rounded-sm underline decoration-cool-grey/50 underline-offset-4 transition-colors hover:decoration-highlight-orange ${focusRing}`}
                       >
                         {item.title}
                         <ExternalLinkIcon

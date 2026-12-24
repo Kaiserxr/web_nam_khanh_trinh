@@ -1,0 +1,122 @@
+// ===============================================================
+//  Projects on the /portfolio page, most important first.
+//  Copy an entry to add more. If this list is empty, Portfolio
+//  disappears from the menu and footer by itself.
+//  Every number here should be traceable to the linked repo.
+// ===============================================================
+
+export interface PortfolioProject {
+  // Used in links, e.g. /portfolio#diver-detection
+  id: string;
+  title: string;
+  date: string;
+  // Where or why you built it, and your part if it was a team project
+  context: string;
+  // One or two sentences: what it is
+  summary: string;
+  // What you did and what came of it
+  points: string[];
+  tools: string[];
+  links: { href: string; label: string }[];
+  // Optional small results table. `best` marks the row to notice.
+  results?: {
+    caption: string;
+    rows: { label: string; value: string; best?: boolean }[];
+    note?: string;
+  };
+  // Optional tagged sentence (used by the language tagger)
+  example?: {
+    caption: string;
+    words: { text: string; tag: string; highlight?: boolean }[];
+  };
+}
+
+export const portfolio: PortfolioProject[] = [
+  {
+    id: "diver-detection",
+    title: "Diver Detection in 3D Sonar",
+    date: "Nov 2026 – now",
+    context: "Research at ERA Lab, University of South Florida",
+    summary:
+      "Finding divers in sparse 3D sonar point clouds. I compare 3D encoders on the Diver3D dataset to learn which one works best and whether pretraining on other sensors helps.",
+    points: [
+      "Fine-tuning a pretrained transformer encoder, then adding data augmentation and weight averaging, raised validation AP3D@0.35 from 0.349 (the best earlier model) to about 0.57.",
+      "Tested five pretrained encoders with one training recipe and three seeds each. A 37M-parameter model tied with a 108M one at AP3D@0.35.",
+      "I log what fails too: a full-rotation box head found 99% of divers in training frames but only 66% in validation, so it was overfitting.",
+    ],
+    tools: ["Python", "PyTorch", "OpenPCDet", "Point Clouds", "Transformers"],
+    links: [
+      { href: "https://github.com/Kaiserxr/diver3d-sva", label: "Code" },
+      {
+        href: "https://github.com/Kaiserxr/diver3d-sva/blob/main/docs/RESULTS.md",
+        label: "Full results log",
+      },
+    ],
+    results: {
+      caption: "Detection score (AP3D@0.35), higher is better",
+      rows: [
+        { label: "Sparse convolution baseline", value: "0.315 ± 0.035" },
+        { label: "Dense convolution", value: "0.349 ± 0.013" },
+        { label: "Pretrained encoder", value: "0.434 ± 0.028" },
+        { label: "Same encoder, with augmentation and weight averaging", value: "0.569 ± 0.011", best: true },
+      ],
+      note: "Mean ± standard deviation over three seeds on the validation split. Not test-set results.",
+    },
+  },
+  {
+    id: "flympics",
+    title: "Flympics",
+    date: "Oct – Nov 2026",
+    context: "Team project. I built two events and one experiment.",
+    summary:
+      "Virtual Olympic events played by a neural network wired from a real fruit-fly connectome: 135 neurons and 2,770 connections.",
+    points: [
+      "Built the Archery and Steeplechase events and trained the fly's inputs and outputs for both with an evolution strategy, leaving its wiring untouched.",
+      "The trained steeplechase fly clears all 12 barriers in 141.0 seconds, though it splashes in all four water pits. The untrained one never leaves the start.",
+      "Wrote the ablation experiment, which removes chosen neurons and compares the effect with 50 random removals.",
+    ],
+    tools: ["Python", "NumPy", "SciPy", "Evolution Strategies"],
+    links: [
+      { href: "https://github.com/Kaiserxr/flympics", label: "Code" },
+      { href: "https://github.com/Kaiserxr/flympics/blob/main/docs/evolution-training.md", label: "How the training works" },
+    ],
+    results: {
+      caption: "Archery, average points out of 60",
+      rows: [
+        { label: "Untrained fly", value: "42.0" },
+        { label: "Trained fly", value: "55.2", best: true },
+        { label: "Hand-written rule that knows the physics", value: "59.9" },
+      ],
+      note: "Averaged over 100 wind conditions not used in training.",
+    },
+  },
+  {
+    id: "code-switching",
+    title: "Vietnamese–English Code-Switching Tagger",
+    date: "Nov 2026",
+    context: "Capstone project, CAI 1000",
+    summary:
+      "Vietnamese speakers often mix in English and skip the accent marks when they type. This model labels each word in a sentence as Vietnamese or English.",
+    points: [
+      "The first version dropped to 83.8% on accent-free text. Adding a feature for common English words brought it to 93.9%.",
+      "It scores 94.8% on accented text from CanVEC, a sample of real family conversations (592 scored words), using 155 training sentences.",
+      "On my own 20 accent-free chat sentences, accuracy went from 81.6% to 98.6%.",
+    ],
+    tools: ["Python", "scikit-learn", "Logistic Regression", "Jupyter"],
+    links: [{ href: "https://github.com/Kaiserxr/Codeswitch-vn", label: "Code" }],
+    example: {
+      caption: "Example output, English words underlined",
+      words: [
+        { text: "hom", tag: "VI" },
+        { text: "nay", tag: "VI" },
+        { text: "minh", tag: "VI" },
+        { text: "co", tag: "VI" },
+        { text: "deadline", tag: "EN", highlight: true },
+        { text: "nen", tag: "VI" },
+        { text: "phai", tag: "VI" },
+        { text: "rush", tag: "EN", highlight: true },
+        { text: "lam", tag: "VI" },
+      ],
+    },
+  },
+];

@@ -1,136 +1,143 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import { ArrowRightIcon } from "@radix-ui/react-icons";
-import { PageShell, PageHeader, Band } from "@/components/PageShell";
+import { PageShell, PageHeader } from "@/components/PageShell";
+import SourceLink from "@/components/SourceLink";
 import { focusRing } from "@/components/SocialLinks";
-import ImpactfulDeploymentCard from "./_components/FeaturedCard";
-import PersonalCreationCard from "./_components/PersonalCard";
-import AcademicEndeavorCard from "./_components/AcademicCard";
-import { projectsData } from "@/data/projectData";
-import { SkillsProvider } from "@/contexts/SkillsContext";
-import SkillsExplorer from "./_components/SkillsExplorer";
+import { portfolio, type PortfolioProject } from "@/data/portfolio";
 
-const linkClass = `group inline-flex items-center gap-2 rounded-sm text-sm font-medium text-off-black ${focusRing}`;
-const Arrow = () => (
-  <ArrowRightIcon
-    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-    aria-hidden="true"
-  />
-);
-
-const PortfolioPage: React.FC = () => {
-  const { impactfulDeployments, personalCreations, academicEndeavors } =
-    projectsData;
-  const total =
-    impactfulDeployments.length +
-    personalCreations.length +
-    academicEndeavors.length;
-
-  // Shown until projects are added to src/data/projects.json
-  if (total === 0) {
-    return (
-      <PageShell>
-        <PageHeader
-          title="Portfolio"
-          lede="Detailed project write-ups: what I built, how it works, and what I learned."
-        />
-        <Band label="Projects coming soon" id="portfolio-empty" className="pt-14">
-          <p className="max-w-[60ch] text-lg leading-relaxed text-dark-grey">
-            I&apos;m working on new projects. Check back soon, or see my CV for
-            past work. In the meantime, my research, publication and
-            competition projects are summarised on the home page.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-            <Link href="/#selected-work" className={linkClass}>
-              Selected work
-              <Arrow />
-            </Link>
-            <Link href="/experience" className={linkClass}>
-              Experience
-              <Arrow />
-            </Link>
-            <Link href="/cv" className={linkClass}>
-              CV &amp; Resume
-              <Arrow />
-            </Link>
-          </div>
-        </Band>
-      </PageShell>
-    );
-  }
-
-  const groups = [
-    {
-      id: "featured-projects",
-      title: "Featured Projects",
-      lede: "Real-world projects deployed as products with real users.",
-      items: impactfulDeployments,
-      Card: ImpactfulDeploymentCard,
-      grid: "sm:grid-cols-2",
-    },
-    {
-      id: "personal-projects",
-      title: "Personal Projects",
-      lede: "Projects built for fun, learning, and experimentation.",
-      items: personalCreations,
-      Card: PersonalCreationCard,
-      grid: "sm:grid-cols-2 lg:grid-cols-3",
-    },
-    {
-      id: "academic-projects",
-      title: "Academic Projects",
-      lede: "Projects from my courses, where I've applied theory to practical problems.",
-      items: academicEndeavors,
-      Card: AcademicEndeavorCard,
-      grid: "sm:grid-cols-2 lg:grid-cols-3",
-    },
-  ].filter((g) => g.items.length > 0);
+/** The evidence for a project: a small results table or a tagged sentence. */
+const Evidence: React.FC<{ project: PortfolioProject }> = ({ project }) => {
+  const { results, example } = project;
+  if (!results && !example) return null;
 
   return (
-    <SkillsProvider>
-      <PageShell>
-        <PageHeader
-          title="Portfolio"
-          lede="Detailed project write-ups: what I built, how it works, and what I learned."
-        />
-
-        <div className="mx-auto max-w-6xl px-4 pt-14 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold tracking-tight text-off-black sm:text-3xl">
-            Explore projects by skill
-          </h2>
-          <p className="mt-2 max-w-[60ch] text-dark-grey">
-            Select one or more skills to see the projects that use them.
-          </p>
-          <div className="mt-8">
-            <SkillsExplorer />
-          </div>
-        </div>
-
-        {groups.map(({ id, title, lede, items, Card, grid }) => (
-          <section
-            key={id}
-            aria-labelledby={id}
-            className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 lg:px-8"
-          >
-            <h2
-              id={id}
-              className="text-2xl font-bold tracking-tight text-off-black sm:text-3xl"
-            >
-              {title}
-            </h2>
-            <p className="mt-2 max-w-[60ch] text-dark-grey">{lede}</p>
-            <div className={`mt-8 grid grid-cols-1 gap-8 ${grid}`}>
-              {items.map((project) => (
-                <Card key={project.title} project={project} />
+    <div className="mt-8 max-w-[40rem] space-y-8">
+      {results && (
+        <div>
+          <table className="w-full border-y border-light-grey text-left">
+            <caption className="pb-3 text-left text-sm font-medium text-off-black">
+              {results.caption}
+            </caption>
+            <tbody className="divide-y divide-light-grey">
+              {results.rows.map((row) => (
+                <tr
+                  key={row.label}
+                  className={row.best ? "font-semibold text-off-black" : "text-dark-grey"}
+                >
+                  <th scope="row" className="py-3 pr-6 [font-weight:inherit] leading-snug">
+                    {row.label}
+                  </th>
+                  <td className="whitespace-nowrap py-3 text-right tabular-nums">
+                    {row.value}
+                  </td>
+                </tr>
               ))}
-            </div>
-          </section>
-        ))}
-      </PageShell>
-    </SkillsProvider>
+            </tbody>
+          </table>
+          {results.note && (
+            <p className="mt-3 text-sm leading-snug text-cool-grey">{results.note}</p>
+          )}
+        </div>
+      )}
+
+      {example && (
+        <figure>
+          <figcaption className="text-sm font-medium text-off-black">
+            {example.caption}
+          </figcaption>
+          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-4 border-y border-light-grey py-5">
+            {example.words.map((word) => (
+              <span key={word.text} className="inline-flex flex-col gap-1">
+                <span
+                  className={`text-lg ${
+                    word.highlight
+                      ? "font-semibold text-off-black underline decoration-highlight-orange decoration-2 underline-offset-4"
+                      : "text-dark-grey"
+                  }`}
+                >
+                  {word.text}
+                </span>{" "}
+                <span className="text-xs font-medium text-cool-grey">{word.tag}</span>{" "}
+              </span>
+            ))}
+          </p>
+        </figure>
+      )}
+    </div>
   );
 };
+
+const PortfolioPage: React.FC = () => (
+  <PageShell>
+    <PageHeader
+      title="Portfolio"
+      lede="What I built, how well it works, and what went wrong. The code for each project is on GitHub."
+    />
+
+    {portfolio.length > 0 ? (
+      <ol className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {portfolio.map((project) => (
+          <li
+            key={project.id}
+            id={project.id}
+            className="grid scroll-mt-20 gap-x-12 gap-y-4 border-b border-light-grey py-14 last:border-b-0 last:pb-0 lg:grid-cols-[15rem_minmax(0,1fr)]"
+          >
+            <div className="text-sm">
+              <p className="font-medium tabular-nums text-off-black">{project.date}</p>
+              <p className="mt-1 max-w-[34ch] leading-snug text-dark-grey">
+                {project.context}
+              </p>
+            </div>
+
+            <article className="min-w-0">
+              <h2 className="text-balance text-2xl font-bold tracking-tight text-off-black sm:text-3xl">
+                {project.title}
+              </h2>
+              <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-off-black/90">
+                {project.summary}
+              </p>
+
+              <Evidence project={project} />
+
+              <ul className="mt-8 max-w-[62ch] space-y-3 text-dark-grey">
+                {project.points.map((point) => (
+                  <li key={point} className="flex gap-3 leading-relaxed">
+                    <span
+                      aria-hidden="true"
+                      className="mt-[0.75em] h-px w-3 shrink-0 bg-cool-grey/60"
+                    />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-6 text-sm text-cool-grey">{project.tools.join(" · ")}</p>
+              <p className="mt-3 flex flex-wrap gap-x-7">
+                {project.links.map((link) => (
+                  <SourceLink key={link.href} {...link} />
+                ))}
+              </p>
+            </article>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <div className="mx-auto max-w-6xl px-4 pt-14 sm:px-6 lg:px-8">
+        <p className="max-w-[60ch] text-lg leading-relaxed text-dark-grey">
+          No projects here yet. My research, publication and competition work is on
+          the home page.
+        </p>
+        <Link
+          href="/#selected-work"
+          className={`mt-4 inline-flex min-h-11 items-center gap-2 rounded-sm font-medium text-off-black ${focusRing}`}
+        >
+          Selected work
+          <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </div>
+    )}
+  </PageShell>
+);
 
 export default PortfolioPage;

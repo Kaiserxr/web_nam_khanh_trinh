@@ -1,14 +1,16 @@
 import React from "react";
 import Navbar from "@/components/NavBar";
 import Footer from "@/components/Footer";
+import SkipLink from "@/components/SkipLink";
 
 /** Navbar + main + footer, shared by every inner page. */
 export const PageShell: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => (
   <div className="flex min-h-screen flex-col bg-page">
+    <SkipLink />
     <Navbar />
-    <main className="flex-grow pb-20 pt-24">{children}</main>
+    <main id="main" tabIndex={-1} className="outline-none flex-grow pb-20 pt-24">{children}</main>
     <Footer />
   </div>
 );

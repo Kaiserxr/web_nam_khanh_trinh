@@ -85,7 +85,7 @@ const SocialLinks: React.FC<{
   if (links.length === 0) return null;
 
   return (
-    <ul className={`flex flex-wrap gap-x-6 gap-y-3 ${className}`}>
+    <ul className={`flex flex-wrap gap-x-6 ${className}`}>
       {links.map((link) => {
         const Icon = iconFor(link.name);
         return (
@@ -95,7 +95,7 @@ const SocialLinks: React.FC<{
               {...(link.external
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {})}
-              className={`group inline-flex items-center gap-2 rounded-sm font-medium text-dark-grey transition-colors hover:text-off-black ${focusRing} ${
+              className={`group inline-flex min-h-11 items-center gap-2 rounded-sm font-medium text-dark-grey transition-colors hover:text-off-black ${focusRing} ${
                 size === "md" ? "text-base" : "text-sm"
               }`}
             >
@@ -106,6 +106,9 @@ const SocialLinks: React.FC<{
                   className="h-3.5 w-3.5 opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
+              )}
+              {link.external && (
+                <span className="sr-only"> (opens in a new tab)</span>
               )}
             </a>
           </li>

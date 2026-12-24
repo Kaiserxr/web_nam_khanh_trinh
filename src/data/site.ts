@@ -24,6 +24,9 @@ export const site = {
 
   // First screen of the home page. Your `name` (above) is the big headline.
   hero: {
+    // Quiet line under the headline: the name on your resume, and your class year.
+    // Leave "" to hide it.
+    identity: "Full name: Nam Khanh Trinh · Class of 2030",
     // One or two sentences under your name
     intro:
       "Computer Science student at the University of South Florida, working on applied AI.",
@@ -48,7 +51,7 @@ export const site = {
       },
       {
         title: "Technical Lead, SCP",
-        detail: "Society of Competitive Programmers, University of South Florida",
+        detail: "Society of Competitive Programmers, USF. Selected for ICPC 2026",
       },
     ],
     // Buttons. The resume button uses the first entry in `documents` below.
@@ -67,6 +70,7 @@ export const site = {
   // The /about page: short facts beside your photo, then your story.
   // Each string in `story` is one paragraph.
   aboutFacts: [
+    { label: "Full name", value: "Nam Khanh Trinh (Trinh Nam Khanh in Vietnamese). Khanh is my first name." },
     { label: "From", value: "Hanoi, Vietnam" },
     { label: "Based in", value: "Tampa, Florida" },
     { label: "Studying", value: "B.S. Computer Science, University of South Florida" },

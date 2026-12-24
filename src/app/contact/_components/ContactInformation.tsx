@@ -34,7 +34,7 @@ const ContactInfo: React.FC = () => {
         <div>
           <a
             href={`mailto:${site.email}`}
-            className={`rounded-sm text-[clamp(1.125rem,5vw,2.5rem)] [overflow-wrap:anywhere] font-semibold tracking-tight text-off-black underline decoration-light-grey decoration-2 underline-offset-[0.2em] transition-colors hover:decoration-highlight-orange ${focusRing}`}
+            className={`inline-flex min-h-11 items-center rounded-sm text-[clamp(1.125rem,5vw,2.5rem)] [overflow-wrap:anywhere] font-semibold tracking-tight text-off-black underline decoration-light-grey decoration-2 underline-offset-[0.2em] transition-colors hover:decoration-highlight-orange ${focusRing}`}
           >
             {site.email}
           </a>
@@ -42,7 +42,7 @@ const ContactInfo: React.FC = () => {
             <button
               type="button"
               onClick={copyEmail}
-              className={`inline-flex items-center gap-2 rounded-full border border-light-grey px-5 py-2.5 text-sm font-medium text-off-black transition-colors hover:border-cool-grey ${focusRing}`}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-light-grey px-5 py-2.5 text-sm font-medium text-off-black transition-colors hover:border-cool-grey ${focusRing}`}
             >
               {copied ? (
                 <CheckIcon className="h-4 w-4 text-highlight-orange" aria-hidden="true" />
@@ -56,7 +56,7 @@ const ContactInfo: React.FC = () => {
                 href={resume.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 rounded-full border border-light-grey px-5 py-2.5 text-sm font-medium text-off-black transition-colors hover:border-cool-grey ${focusRing}`}
+                className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-light-grey px-5 py-2.5 text-sm font-medium text-off-black transition-colors hover:border-cool-grey ${focusRing}`}
               >
                 <DownloadIcon className="h-4 w-4" aria-hidden="true" />
                 Resume (PDF)

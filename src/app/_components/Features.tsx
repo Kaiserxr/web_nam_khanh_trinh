@@ -17,19 +17,19 @@ const SelectedWork: React.FC = () => {
   return (
     <section
       aria-labelledby="selected-work"
-      className="mx-auto max-w-6xl scroll-mt-24 px-4 py-12 sm:px-6 lg:px-8"
+      className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8"
     >
       <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[15rem_minmax(0,1fr)]">
         <header className="self-start lg:sticky lg:top-28">
           <h2
             id="selected-work"
-            className="text-3xl font-bold tracking-tight text-off-black sm:text-4xl"
+            className="scroll-mt-28 text-3xl font-bold tracking-tight text-off-black sm:text-4xl"
           >
             Selected work
           </h2>
           <Link
             href="/experience"
-            className="group mt-4 inline-flex items-center gap-2 rounded-sm text-sm font-medium text-dark-grey transition-colors hover:text-off-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight-orange"
+            className="group mt-2 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-dark-grey transition-colors hover:text-off-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight-orange"
           >
             Full experience
             <ArrowRightIcon
@@ -88,7 +88,7 @@ const SelectedWork: React.FC = () => {
                     </p>
                   )}
                   {work.link && (
-                    <p className="mt-4">
+                    <p className="mt-2">
                       <SourceLink href={work.link.href} label={work.link.label} />
                     </p>
                   )}

@@ -1,16 +1,8 @@
 import React from "react";
 import Link from "next/link";
 import { site } from "@/data/site";
+import { navLinks } from "@/data/nav";
 import SocialLinks, { focusRing } from "@/components/SocialLinks";
-
-const FOOTER_LINKS = [
-  { href: "/about", label: "About" },
-  { href: "/experience", label: "Experience" },
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/moments", label: "Moments" },
-  { href: "/cv", label: "CV & Resume" },
-  { href: "/contact", label: "Contact" },
-];
 
 const Footer: React.FC = () => {
   const resume = site.documents[0];
@@ -23,16 +15,16 @@ const Footer: React.FC = () => {
           <p className="mt-1 text-sm text-dark-grey">
             Computer Science, University of South Florida
           </p>
-          <SocialLinks className="mt-6" emailAsAddress />
+          <SocialLinks className="mt-3" emailAsAddress />
         </div>
 
         <nav aria-label="Footer">
-          <ul className="grid grid-cols-2 gap-x-10 gap-y-3 text-sm">
-            {FOOTER_LINKS.map((link) => (
+          <ul className="grid grid-cols-2 gap-x-10 text-sm">
+            {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={`rounded-sm text-dark-grey transition-colors hover:text-off-black ${focusRing}`}
+                  className={`inline-flex min-h-11 items-center rounded-sm text-dark-grey transition-colors hover:text-off-black ${focusRing}`}
                 >
                   {link.label}
                 </Link>
@@ -44,7 +36,7 @@ const Footer: React.FC = () => {
                   href={resume.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`rounded-sm text-dark-grey transition-colors hover:text-off-black ${focusRing}`}
+                  className={`inline-flex min-h-11 items-center rounded-sm text-dark-grey transition-colors hover:text-off-black ${focusRing}`}
                 >
                   Resume (PDF)
                 </a>

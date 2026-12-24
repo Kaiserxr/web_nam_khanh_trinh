@@ -18,14 +18,15 @@ export const experiences: Experience[] = [
     title: "Undergraduate Research Assistant",
     company: "ERA Lab, University of South Florida",
     description:
-      "Undergraduate Research Assistant at ERA Lab (University of South Florida), working on 3D sonar detection with point clouds, sparse voxel attention, and fusion architectures.",
+      "",
     techStack: ["3D Sonar Detection", "Point Clouds", "Sparse Voxel Attention", "Fusion Architectures", "Deep Learning"],
     bulletPoints: [
-      "Research on 3D object detection from sonar data.",
-      "Working with point-cloud representations and sparse voxel attention models.",
-      "Exploring fusion architectures for combining sensor inputs.",
+      "Compare pretrained 3D encoders for detecting divers in sparse sonar point clouds, building on OpenPCDet.",
+      "Raised the validation score (AP3D@0.35) from 0.349 to about 0.57 by fine-tuning a pretrained encoder and adding data augmentation and weight averaging.",
+      "Repeat main comparisons across three random seeds and log every result, including the ideas that failed.",
     ],
     logo: "/logos/era-lab.png",
+    link: { href: "/portfolio#diver-detection", label: "See the results" },
   },
   {
     date: "October 2026 - Present",

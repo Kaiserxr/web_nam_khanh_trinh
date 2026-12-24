@@ -186,6 +186,9 @@ The quiet outbound link that lets a recruiter check a claim (`src/components/Sou
 ### Hero portrait (signature)
 The owner's pencil portrait as the object the sonar has locked onto (`HeroPortrait.tsx`): a circular image framed by four Ember Coral corner brackets, with the sonar fan (range rings, bearings, scattered returns) behind it. The fan is drawn full width and masked so it fades out before reaching text: downward on phones and tablets, leftward on desktop. The portrait appears once on the home page, never repeated further down.
 
+### Portfolio entry
+One band per project: date and context in the 15rem label column, then title (h2), one-sentence summary, evidence, what was done, tools, source links. Evidence is either a small hairline results table (best row in Primary Text semibold, the rest Secondary Text, tabular numerals, a note on how it was measured) or a worked example, such as the tagged sentence whose English words carry a coral underline. No cards, thumbnails or stock art.
+
 ### Proof points (home)
 Up to four items, each a hairline over a 600-weight Moon Text title and a one-line Ash Text detail at 0.875rem. Two columns from 640px.
 
@@ -223,6 +226,7 @@ Hairline top border on Night Page; name and one-line role, profile links, a two-
 ### Don't:
 - **Don't** put a slogan or eyebrow label above or in place of the name on the home page.
 - **Don't** add a second coral-filled element to a screen.
+- **Don't** let the open phone menu show the page through it; it is solid `page` colour while open.
 - **Don't** hide the portrait or sonar artwork on phones; without them the first screen is only text on black.
 - **Don't** add drop shadows, glows or card stacks; this system is flat.
 - **Don't** reintroduce the legacy light neumorphic `.btn` or the card styles in `experience/_components/styles/card.css` and `portfolio/_components/styles/card.css`; they belong to the old light theme.

@@ -20,7 +20,7 @@ const About: React.FC = () => {
           </h2>
           <Link
             href="/about"
-            className={`group mt-4 inline-flex items-center gap-2 rounded-sm text-sm font-medium text-dark-grey transition-colors hover:text-off-black ${focusRing}`}
+            className={`group mt-2 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-dark-grey transition-colors hover:text-off-black ${focusRing}`}
           >
             My story
             <ArrowRightIcon
@@ -34,7 +34,7 @@ const About: React.FC = () => {
           <p className="max-w-[62ch] text-lg leading-relaxed text-off-black">
             {site.aboutMe}
           </p>
-          <SocialLinks className="mt-5" emailAsAddress />
+          <SocialLinks className="mt-3" emailAsAddress />
         </div>
       </div>
     </section>

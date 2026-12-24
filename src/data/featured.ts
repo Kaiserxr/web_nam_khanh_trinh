@@ -27,12 +27,13 @@ export const featuredWork: FeaturedWork[] = [
   {
     date: "Oct 2026 – now",
     place: "ERA Lab",
-    title: "3D Sonar Detection",
+    title: "Diver Detection in 3D Sonar",
     description:
-      "Research on detecting objects in 3D sonar data, working with point-cloud representations, sparse voxel attention, and fusion architectures.",
+      "Comparing pretrained 3D encoders for finding divers in sparse sonar point clouds. Fine-tuning and data augmentation raised the validation score (AP3D@0.35) from 0.349 to about 0.57.",
     outcome: "Undergraduate Research Assistant, ERA Lab, USF",
     outcomeKind: "current",
-    tools: ["Point Clouds", "Sparse Voxel Attention", "Sensor Fusion", "Deep Learning"],
+    tools: ["PyTorch", "OpenPCDet", "Point Clouds", "Transformers"],
+    link: { href: "/portfolio#diver-detection", label: "See the results" },
   },
   {
     date: "Sep 2025",

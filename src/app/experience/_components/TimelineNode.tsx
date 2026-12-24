@@ -34,10 +34,10 @@ const TimelineNode: React.FC<{ experience: Experience; isLast?: boolean }> = ({
           }`}
         />
 
-        <h3 className="text-xl font-semibold tracking-tight text-off-black sm:text-2xl">
+        <h2 className="text-xl font-semibold tracking-tight text-off-black sm:text-2xl">
           {title}
           {current && <span className="sr-only"> (current role)</span>}
-        </h3>
+        </h2>
         <p className="mt-1.5 flex items-center gap-2 text-sm font-medium text-off-black/90">
           {logo && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -73,7 +73,7 @@ const TimelineNode: React.FC<{ experience: Experience; isLast?: boolean }> = ({
         )}
 
         {link && (
-          <p className="mt-4">
+          <p className="mt-2">
             <SourceLink href={link.href} label={link.label} />
           </p>
         )}

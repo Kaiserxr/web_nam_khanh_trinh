@@ -46,10 +46,10 @@ const AboutPage: React.FC = () => {
                 Find me online
               </h2>
               <SocialLinks className="mt-4" emailAsAddress size="md" />
-              <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium">
+              <div className="mt-8 flex flex-wrap gap-x-8 text-sm font-medium">
                 <Link
                   href="/experience"
-                  className={`group inline-flex items-center gap-2 rounded-sm text-off-black ${focusRing}`}
+                  className={`group inline-flex min-h-11 items-center gap-2 rounded-sm text-off-black ${focusRing}`}
                 >
                   See my experience
                   <ArrowRightIcon
@@ -59,7 +59,7 @@ const AboutPage: React.FC = () => {
                 </Link>
                 <Link
                   href="/moments"
-                  className={`group inline-flex items-center gap-2 rounded-sm text-off-black ${focusRing}`}
+                  className={`group inline-flex min-h-11 items-center gap-2 rounded-sm text-off-black ${focusRing}`}
                 >
                   Moments along the way
                   <ArrowRightIcon

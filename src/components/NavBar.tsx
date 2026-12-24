@@ -1,26 +1,19 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { HamburgerMenuIcon, Cross1Icon, DownloadIcon } from "@radix-ui/react-icons";
 import { site } from "@/data/site";
-
-const NAV_LINKS = [
-  { href: "/about", label: "About" },
-  { href: "/experience", label: "Experience" },
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/moments", label: "Moments" },
-  { href: "/cv", label: "CV & Resume" },
-  { href: "/contact", label: "Contact" },
-];
+import { navLinks } from "@/data/nav";
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight-orange";
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
 
   const resume = site.documents[0];
@@ -28,11 +21,13 @@ const Navbar: React.FC = () => {
   // Close the mobile menu whenever the route changes.
   useEffect(() => setIsOpen(false), [pathname]);
 
-  // Escape closes the mobile menu.
+  // Escape closes the mobile menu and returns focus to its button.
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsOpen(false);
+      if (e.key !== "Escape") return;
+      setIsOpen(false);
+      toggleRef.current?.focus();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -44,12 +39,16 @@ const Navbar: React.FC = () => {
   return (
     <nav
       aria-label="Main"
-      className="fixed left-0 top-0 z-50 w-full border-b border-light-grey/70 bg-page/90 backdrop-blur supports-[backdrop-filter]:bg-page/75"
+      className={`fixed left-0 top-0 z-50 w-full border-b border-light-grey/70 ${
+        isOpen
+          ? "bg-page"
+          : "bg-page/90 backdrop-blur supports-[backdrop-filter]:bg-page/75"
+      }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className={`flex items-center gap-2.5 rounded-md ${focusRing}`}
+          className={`-my-1 flex min-h-11 items-center gap-2.5 rounded-md ${focusRing}`}
           aria-label={`${site.name}, home`}
         >
           <Image
@@ -65,16 +64,16 @@ const Navbar: React.FC = () => {
         </Link>
 
         <ul className="hidden items-center gap-7 md:flex">
-          {NAV_LINKS.map((link) => {
+          {navLinks.map((link) => {
             const active = isActive(link.href);
             return (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative rounded-sm py-1 text-sm font-medium transition-colors ${focusRing} ${
+                  className={`relative -my-1 inline-flex min-h-11 items-center rounded-sm text-sm font-medium transition-colors ${focusRing} ${
                     active
-                      ? "text-off-black after:absolute after:-bottom-[13px] after:left-0 after:h-0.5 after:w-full after:bg-highlight-orange"
+                      ? "text-off-black after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:w-full after:bg-highlight-orange"
                       : "text-dark-grey hover:text-off-black"
                   }`}
                 >
@@ -86,6 +85,7 @@ const Navbar: React.FC = () => {
         </ul>
 
         <button
+          ref={toggleRef}
           type="button"
           onClick={() => setIsOpen((o) => !o)}
           aria-expanded={isOpen}
@@ -106,7 +106,7 @@ const Navbar: React.FC = () => {
           id="mobile-menu"
           className="border-t border-light-grey px-4 pb-4 pt-2 md:hidden"
         >
-          {NAV_LINKS.map((link) => {
+          {navLinks.map((link) => {
             const active = isActive(link.href);
             return (
               <li key={link.href}>

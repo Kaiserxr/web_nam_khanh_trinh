@@ -28,19 +28,19 @@ A Computer Science student focused on AI, whose record predates college and is e
 
 - Visitors usually come from a resume, LinkedIn, or GitHub; the resume PDF (`/documents/print.pdf`) is a primary exit.
 - Pages: home, `/about`, `/experience`, `/portfolio` (with a sample project detail template), `/moments`, `/cv`, `/contact`.
-- All copy is data-driven: `src/data/site.ts` (identity, socials, documents, chatbot), `cv.json`, `experience.ts`, `projects.json`, `projectData.ts`. The owner edits these files directly, so content structures must stay simple to edit.
+- All copy is data-driven: `src/data/site.ts` (identity, socials, documents, chatbot), `cv.json`, `experience.ts`, `featured.ts`, `portfolio.ts`, `nav.ts`. The owner edits these files directly, so content structures must stay simple to edit.
 
 ## Capabilities and Constraints
 
 - Existing stack: Next.js 14 (App Router), TypeScript, Tailwind CSS, shadcn/ui, Magic UI, framer-motion / motion. Run with `npm run dev`.
 - Domain: namkhanhtrinh.com.
-- `projects.json` is intentionally empty for now; the owner will add entries. The portfolio page must handle an empty state gracefully, and future work must not populate it with invented projects.
+- `/portfolio` reads `src/data/portfolio.ts` (December 2026: diver detection, Flympics, code-switching tagger). Every number must trace to the linked GitHub repo; never add invented projects. If the list is empty, Portfolio leaves the menu and footer by itself. `projects.json` and `/portfolio/sample-project` are the unused older template.
 - Optional CopilotKit chatbot exists but is off (`chatbot.runtimeUrl` is empty). Keep it optional; do not depend on it.
 - Social links hide automatically when their `href` is empty.
 
 ## Brand Commitments
 
-- Name: "Khanh N. Trinh"; short name "khanh" in the nav. Existing logo (`/logo.png`) and avatar (`/avatar.png`).
+- Name: "Khanh N. Trinh"; full name Nam Khanh Trinh (passport and resume; Trinh Nam Khanh in Vietnamese order; Khanh is the first name), shown once on the first screen and on /about; short name "khanh" in the nav. Existing logo (`/logo.png`) and avatar (`/avatar.png`).
 - Tagline: "Code. Create. Inspire." The owner approved demoting it (November 2026): the name is the home h1 and the tagline is a quiet line on the first screen. Removing or rewording it still needs the owner's approval.
 - Voice: first person, earnest, specific about what was built and what it achieved.
 
@@ -51,6 +51,7 @@ A Computer Science student focused on AI, whose record predates college and is e
 - ERA Lab logo: `public/logos/era-lab.png` (200×200 PNG on white).
 - Experience timeline (`src/data/experience.ts`, entries may carry an optional `logo`): ERA Lab Research Assistant, SCP Technical Lead, IJSRM publication, 2025 AI & robotics projects with Gold Medals.
 - Photos: `public/moments/SCP.jpg`, `public/moments/USF.png`.
+- GitHub repos behind the portfolio: `diver3d-sva` (validation results in `docs/RESULTS.md`), `flympics` (team fork; Khanh built Archery, Steeplechase and the ablation experiment), `Codeswitch-vn`.
 - Socials: GitHub (Kaiserxr), LinkedIn.
 - Absent, and must not be fabricated: testimonials, employer references, project screenshots or demos, metrics beyond those in the CV data, internship history.
 

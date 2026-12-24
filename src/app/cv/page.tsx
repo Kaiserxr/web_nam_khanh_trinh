@@ -1,6 +1,7 @@
 import React from "react";
-import { DownloadIcon, ExternalLinkIcon } from "@radix-ui/react-icons";
+import { DownloadIcon } from "@radix-ui/react-icons";
 import { PageShell, PageHeader, Band } from "@/components/PageShell";
+import SourceLink from "@/components/SourceLink";
 import { focusRing } from "@/components/SocialLinks";
 import cv from "@/data/cv.json";
 import { site } from "@/data/site";
@@ -71,15 +72,7 @@ const CVPage: React.FC = () => {
                     <p className="mt-1 text-sm text-dark-grey">{sub.location}</p>
                   )}
                   {sub.link && (
-                    <a
-                      href={sub.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`mt-1 inline-flex items-center gap-1.5 rounded-sm text-sm text-dark-grey underline-offset-4 hover:text-off-black hover:underline ${focusRing}`}
-                    >
-                      <ExternalLinkIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                      {sub.link.replace(/^https?:\/\/(www\.)?/, "")}
-                    </a>
+                    <SourceLink href={sub.link} label="Read the paper" />
                   )}
                   {sub.content.length > 0 && (
                     <ul className="mt-3 max-w-[68ch] space-y-2 text-dark-grey">
