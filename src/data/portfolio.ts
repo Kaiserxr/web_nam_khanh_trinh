@@ -142,3 +142,66 @@ export const portfolio: PortfolioProject[] = [
     },
   },
 ];
+
+// Shown as a compact list under the main projects, newest first.
+export interface SmallProject {
+  title: string;
+  date: string;
+  summary: string;
+  tools: string[];
+  links: { href: string; label: string }[];
+}
+
+export const smallProjects: SmallProject[] = [
+  {
+    title: "LeetCode theme and practice tracker",
+    date: "Dec 2026",
+    summary:
+      "A Chrome extension that restyles LeetCode and scores your mastery of each topic by difficulty, clean solves and how recent they are, then ranks what to practice next.",
+    tools: ["JavaScript", "CSS", "GraphQL"],
+    links: [{ href: "https://github.com/Kaiserxr/leetcode-femme-soule-theme", label: "Code" }],
+  },
+  {
+    title: "Cursor Switcher",
+    date: "Dec 2026",
+    summary:
+      "A Windows tool that switches mouse cursor packs in one click. It reads the animated cursor format directly, so it can turn a moving pack into a still one.",
+    tools: ["PowerShell", "WinForms"],
+    links: [{ href: "https://github.com/Kaiserxr/cursor-switcher", label: "Code" }],
+  },
+  {
+    title: "Idea Miner",
+    date: "Dec 2026",
+    summary:
+      "Invents project ideas with a language model running on your own computer, searches the web, GitHub and the App Store for each one, and has the model judge whether it already exists.",
+    tools: ["Python", "Ollama"],
+    links: [{ href: "https://github.com/Kaiserxr/idea-miner", label: "Code" }],
+  },
+  {
+    title: "Advent of Code 2026",
+    date: "Dec 2026",
+    summary:
+      "My solutions to this year's 12 days of programming puzzles, including A* search over several robots at once on day 10.",
+    tools: ["Python"],
+    links: [{ href: "https://github.com/Kaiserxr/Advent-of-code", label: "Code" }],
+  },
+  {
+    title: "Snake",
+    date: "Nov 2026",
+    summary:
+      "The classic game with a clickable start menu, two difficulty levels and a saved high score.",
+    tools: ["C++", "raylib"],
+    links: [{ href: "https://github.com/Kaiserxr/snake", label: "Code" }],
+  },
+  {
+    title: "Manchester United fan site",
+    date: "Dec 2025 – now",
+    summary:
+      "News, kits and player profiles, built with no framework.",
+    tools: ["HTML", "CSS"],
+    links: [
+      { href: "https://kaiserxr.github.io/ManU-website/", label: "Visit" },
+      { href: "https://github.com/Kaiserxr/ManU-website", label: "Code" },
+    ],
+  },
+];

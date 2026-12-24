@@ -193,11 +193,11 @@ const achievements: Achievement[] = [
     date: "8th generation",
     group: "High school",
     description:
-      "Member of Expertise at Hanoi-Amsterdam High School's chess club.",
+      "In charge of teaching chess and running tournaments for Hanoi-Amsterdam High School's chess club, as a Member of Expertise.",
     photo: {
-      src: "/moments/ams-chess.jpg",
-      alt: "A timed chess game in progress on a green and white board",
-      width: 880, height: 465,
+      src: "/moments/ams-chess-game.jpg",
+      alt: "Khanh playing a timed chess game in the school hall, with more games at the tables behind",
+      width: 1400, height: 967,
     },
     link: { href: "/certificates/ams-chess-certificate.jpg", label: "View certificate" },
   },

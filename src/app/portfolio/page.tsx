@@ -5,7 +5,7 @@ import { ArrowRightIcon } from "@radix-ui/react-icons";
 import { PageShell, PageHeader } from "@/components/PageShell";
 import SourceLink from "@/components/SourceLink";
 import { focusRing } from "@/components/SocialLinks";
-import { portfolio, type PortfolioProject } from "@/data/portfolio";
+import { portfolio, smallProjects, type PortfolioProject } from "@/data/portfolio";
 
 /** The evidence for a project: a small results table or a tagged sentence. */
 const Evidence: React.FC<{ project: PortfolioProject }> = ({ project }) => {
@@ -162,6 +162,49 @@ const PortfolioPage: React.FC = () => (
           <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
+    )}
+
+    {smallProjects.length > 0 && (
+      <section
+        id="smaller-projects"
+        aria-labelledby="smaller-projects-title"
+        className="mx-auto mt-14 max-w-6xl scroll-mt-20 px-4 sm:px-6 lg:px-8"
+      >
+        <div className="grid gap-x-12 gap-y-8 border-t border-light-grey pt-14 lg:grid-cols-[15rem_minmax(0,1fr)]">
+          <h2
+            id="smaller-projects-title"
+            className="text-balance text-2xl font-bold tracking-tight text-off-black sm:text-3xl"
+          >
+            Smaller projects
+          </h2>
+          <ul className="divide-y divide-light-grey/60">
+            {smallProjects.map((project) => (
+              <li
+                key={project.title}
+                className="grid gap-x-10 py-6 first:pt-0 last:pb-0 sm:grid-cols-[minmax(0,1fr)_9rem]"
+              >
+                <div>
+                  <h3 className="text-lg font-semibold tracking-tight text-off-black">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2 max-w-[62ch] leading-relaxed text-dark-grey">
+                    {project.summary}
+                  </p>
+                  <p className="mt-2 text-sm text-cool-grey">
+                    {project.tools.join(" · ")}
+                  </p>
+                </div>
+                <div className="mt-2 flex flex-wrap items-center gap-x-7 sm:mt-0 sm:flex-col sm:items-start">
+                  <p className="text-sm tabular-nums text-dark-grey sm:leading-7">{project.date}</p>
+                  {project.links.map((link) => (
+                    <SourceLink key={link.href} {...link} />
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
     )}
   </PageShell>
 );
