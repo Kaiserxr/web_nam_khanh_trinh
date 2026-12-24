@@ -4,8 +4,8 @@
 // ===============================================================
 
 export const site = {
-  // Domain the site will live on (used for SEO metadata)
-  url: "https://namkhanhtrinh.com",
+  // Address the site is live on (used for link previews). Change it if you add a custom domain.
+  url: "https://web-nam-khanh-trinh.vercel.app",
 
   // Full name shown in the browser tab and footer
   name: "Khanh N. Trinh",
@@ -17,7 +17,7 @@ export const site = {
 
   // Images — files live in /public
   avatar: "/avatar.png",
-  logo: "/logo.png",
+  logo: "/logo.svg",
 
   // Short motto, shown as a quiet line at the bottom of the home page's first screen
   tagline: "Code. Create. Inspire.",

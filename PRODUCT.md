@@ -40,7 +40,7 @@ A Computer Science student focused on AI, whose record predates college and is e
 
 ## Brand Commitments
 
-- Name: "Khanh N. Trinh"; full name Nam Khanh Trinh (passport and resume; Trinh Nam Khanh in Vietnamese order; Khanh is the first name), shown once on the first screen and on /about; short name "khanh" in the nav. Existing logo (`/logo.png`) and avatar (`/avatar.png`).
+- Name: "Khanh N. Trinh"; full name Nam Khanh Trinh (passport and resume; Trinh Nam Khanh in Vietnamese order; Khanh is the first name), shown once on the first screen and on /about; short name "khanh" in the nav. Logo: white outlined K (`/logo.svg`, transparent, used in the nav; `/logo.png`, 1024px on black, for profiles elsewhere; tab, phone and share images in `src/app/`) and avatar (`/avatar.png`).
 - Tagline: "Code. Create. Inspire." The owner approved demoting it (November 2026): the name is the home h1 and the tagline is a quiet line on the first screen. Removing or rewording it still needs the owner's approval.
 - Voice: first person, earnest, specific about what was built and what it achieved.
 

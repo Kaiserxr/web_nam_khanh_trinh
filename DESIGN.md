@@ -166,7 +166,7 @@ The system is flat. Depth comes from tonal steps (Night Page → Graphite Surfac
 
 ## Shapes
 
-Gently curved corners (8px) on images and the few raised areas; 6px on logo marks; full pills on buttons and chips; circles for timeline nodes and the about-page portrait. The site logo uses a 25% rounded square. No sharp corners, no clipped or angled silhouettes.
+Gently curved corners (8px) on images and the few raised areas; 6px on logo marks; full pills on buttons and chips; circles for timeline nodes and the about-page portrait. The site logo is a white outlined K with no tile in the nav; its tab icon sits on a black rounded square. No sharp corners, no clipped or angled silhouettes.
 
 ## Components
 

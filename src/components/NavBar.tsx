@@ -56,7 +56,6 @@ const Navbar: React.FC = () => {
             alt=""
             width={36}
             height={36}
-            className="rounded-[25%]"
           />
           <span className="text-xl font-bold text-off-black">
             {site.shortName}
