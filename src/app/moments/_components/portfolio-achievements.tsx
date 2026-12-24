@@ -8,6 +8,8 @@ type Achievement = {
   id: string;
   title: string;
   date: string;
+  // Optional heading to file it under instead of the year, e.g. "High school"
+  group?: string;
   description: string;
   // Optional small mark next to the title
   logo?: { src: string; alt: string };
@@ -59,10 +61,10 @@ const achievements: Achievement[] = [
     title: "Technical Lead at SCP",
     date: "October 2026",
     description:
-      "Became the Technical Lead of the Society of Competitive Programmers (SCP) at the University of South Florida. Our first workshop covered the sliding window technique.",
+      "Became the Technical Lead of the Society of Competitive Programmers (SCP) at the University of South Florida. Led my first workshop, on the sliding window technique, with many more to come.",
     photo: {
       src: "/moments/scp-workshop-2026.jpg",
-      alt: "A presenter explaining the sliding window technique on a projector screen to a classroom of students",
+      alt: "Khanh explaining the sliding window technique on a projector screen to a classroom of students",
       width: 1280, height: 961,
     },
     logo: {
@@ -171,13 +173,41 @@ const achievements: Achievement[] = [
     description:
       "Helped check and correct a Vietnamese textbook on inequalities for middle-school students. The authors thank me by name in the foreword.",
   },
+  {
+    id: "amstronomy",
+    title: "Amstronomy, the astronomy club",
+    date: "2023 – 2024",
+    group: "High school",
+    description:
+      "Member of the logistics department at Hanoi-Amsterdam High School's astronomy club.",
+    photo: {
+      src: "/moments/amstronomy.jpg",
+      alt: "Hands fitting a printed full moon into a painted cardboard frame at a club craft table",
+      width: 1100, height: 823,
+    },
+    link: { href: "/certificates/amstronomy-certificate.jpg", label: "View certificate" },
+  },
+  {
+    id: "ams-chess",
+    title: "Ams Chess Academy",
+    date: "8th generation",
+    group: "High school",
+    description:
+      "Member of Expertise at Hanoi-Amsterdam High School's chess club.",
+    photo: {
+      src: "/moments/ams-chess.jpg",
+      alt: "A timed chess game in progress on a green and white board",
+      width: 880, height: 465,
+    },
+    link: { href: "/certificates/ams-chess-certificate.jpg", label: "View certificate" },
+  },
 ];
 
-// Group moments by the year at the end of their date ("Fall 2026" -> 2026).
+// Group moments by the year in their date ("Fall 2026" -> 2026), or by `group` if set.
 function byYear(items: Achievement[]) {
   const groups: { year: string; items: Achievement[] }[] = [];
   for (const item of items) {
-    const year = item.date.match(/\d{4}/)?.[0] ?? "Earlier";
+    const year = item.group ?? item.date.match(/\d{4}/)?.[0] ?? "Earlier";
     const last = groups[groups.length - 1];
     if (last && last.year === year) last.items.push(item);
     else groups.push({ year, items: [item] });
@@ -191,7 +221,7 @@ export default function PortfolioAchievements() {
       {byYear(achievements).map((group) => (
         <Band
           key={group.year}
-          id={`moments-${group.year}`}
+          id={`moments-${group.year.toLowerCase().replace(/\s+/g, "-")}`}
           label={<span className="tabular-nums">{group.year}</span>}
           className="py-12"
         >
