@@ -37,7 +37,8 @@ export const featuredWork: FeaturedWork[] = [
     outcome: "Undergraduate Research Assistant, ERA Lab, USF",
     outcomeKind: "current",
     tools: ["PyTorch", "OpenPCDet", "Point Clouds", "Transformers"],
-    link: { href: "/portfolio#diver-detection", label: "See the results" },
+    photo: { src: "/diver/sonar-tilted.png", alt: "3D sonar points with a diver leaning forward, picked out in orange", wide: true },
+    link: { href: "/portfolio/diver-detection", label: "See the research" },
   },
   {
     date: "Sep 2025",

@@ -237,3 +237,6 @@ Hairline top border on Night Page; name and one-line role, profile links, a two-
 - **Don't** use gradient text, a second typeface, or emoji in place of icons.
 - **Don't** wrap list content in cards, put a thick coloured bar under a page title, or hide content behind accordions, overlays or one-per-screen scroll reveals.
 - **Don't** let an entrance animation start from fully invisible; it starts at 40% opacity so content never sits hidden.
+
+### Research project page
+`/portfolio/diver-detection` tells one project as a story: evidence first (a camera photo beside the matching sonar points, which can be turned), then label-column bands for the problem, what worked, what failed and what is next. Charts are dot rows on a shared scale (`DotChart`): hollow Slate Line dot for the starting value, solid Moon Text dot for the result, one coral dot for the row that matters, and every value written as text. In the sonar view coral marks the points inside the labelled box. The view turns once for four seconds, then rests; reduced motion skips it.

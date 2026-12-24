@@ -41,11 +41,13 @@ export const portfolio: PortfolioProject[] = [
       "Finding divers in sparse 3D sonar point clouds. I compare 3D encoders on the Diver3D dataset to learn which one works best and whether pretraining on other sensors helps.",
     points: [
       "Fine-tuning a pretrained transformer encoder, then adding data augmentation and weight averaging, raised validation AP3D@0.35 from 0.349 (the best earlier model) to about 0.57.",
-      "Tested five pretrained encoders with one training recipe and three seeds each. A 37M-parameter model tied with a 108M one at AP3D@0.35.",
-      "I log what fails too: a full-rotation box head found 99% of divers in training frames but only 66% in validation, so it was overfitting.",
+      "Compared more than 100 training runs. Five pretrained encoders got the same recipe and three seeds each, and a 37M-parameter model tied with a 108M one.",
+      "Traced a failed idea to its cause: a full-rotation box head found 99% of divers in training frames but only 66% in validation, so it was overfitting.",
+      "Next: fusing my sonar model with a teammate's camera model built on DINOv3.",
     ],
     tools: ["Python", "PyTorch", "OpenPCDet", "Point Clouds", "Transformers"],
     links: [
+      { href: "/portfolio/diver-detection", label: "See the research" },
       { href: "https://github.com/Kaiserxr/diver3d-sva", label: "Code" },
       {
         href: "https://github.com/Kaiserxr/diver3d-sva/blob/main/docs/RESULTS.md",

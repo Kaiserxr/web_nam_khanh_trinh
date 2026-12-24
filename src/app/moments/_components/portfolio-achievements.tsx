@@ -2,44 +2,71 @@ import React from "react";
 import Image from "next/image";
 import { Band } from "@/components/PageShell";
 import SourceLink from "@/components/SourceLink";
+import { focusRing } from "@/components/SocialLinks";
 
 type Achievement = {
   id: string;
   title: string;
   date: string;
   description: string;
-  // Optional picture. A "photo" is shown large beside the text;
-  // a "logo" is shown as a small mark next to the title.
-  // Photos also need their pixel width and height.
-  image?:
-    | { src: string; alt: string; kind: "logo" }
-    | { src: string; alt: string; kind: "photo"; width: number; height: number };
+  // Optional small mark next to the title
+  logo?: { src: string; alt: string };
+  // Optional picture beside the text, with its pixel width and height.
+  // Add `credit` for photos you didn't take or don't own.
+  photo?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    credit?: { text: string; href: string };
+  };
   // Optional proof, e.g. a certificate in /public/certificates
   link?: { href: string; label: string };
 };
 
 // Add your moments here, newest first. Put photos in /public/moments.
-// "image" is optional; leave it out for a text-only moment.
+// "logo" and "photo" are optional; leave them out for a text-only moment.
 const achievements: Achievement[] = [
+  {
+    id: "icpc-2026",
+    title: "ICPC 2026 at FIU",
+    date: "November 2026",
+    description:
+      "Traveled to Florida International University in Miami with the USF group for ICPC, the international college programming contest.",
+    photo: {
+      src: "/moments/icpc-2026.jpg",
+      alt: "Nine students in matching navy contest shirts by a lake on the FIU campus",
+      width: 1400, height: 933,
+    },
+  },
   {
     id: "7",
     title: "Research Assistant at ERA Lab",
     date: "October 2026",
     description:
       "Joined ERA Lab at the University of South Florida as an Undergraduate Research Assistant, researching 3D sonar-based object detection from underwater point clouds, sparse voxel attention, and multi-modal fusion architectures.",
-    image: { src: "/logos/era-lab.png", alt: "ERA Lab logo", kind: "logo" },
+    photo: {
+      src: "/diver/flat.jpg",
+      alt: "Diver swimming past the lab's underwater camera, one of the scenes used in this research",
+      width: 1280, height: 720,
+    },
+    link: { href: "/portfolio/diver-detection", label: "See the research" },
+    logo: { src: "/logos/era-lab.png", alt: "ERA Lab logo" },
   },
   {
     id: "6",
     title: "Technical Lead at SCP",
     date: "October 2026",
     description:
-      "Became the Technical Lead of the Society of Competitive Programmers (SCP) at the University of South Florida.",
-    image: {
-      src: "/moments/SCP.jpg",
-      alt: "Society of Competitive Programmers logo",
-      kind: "logo",
+      "Became the Technical Lead of the Society of Competitive Programmers (SCP) at the University of South Florida. Our first workshop covered the sliding window technique.",
+    photo: {
+      src: "/moments/scp-workshop-2026.jpg",
+      alt: "A presenter explaining the sliding window technique on a projector screen to a classroom of students",
+      width: 1280, height: 961,
     },
+    logo: {
+      src: "/moments/SCP.jpg",
+      alt: "Society of Competitive Programmers logo" },
   },
   {
     id: "5",
@@ -47,11 +74,18 @@ const achievements: Achievement[] = [
     date: "Fall 2026",
     description:
       "Began my B.S. in Computer Science at the University of South Florida in Tampa, Florida.",
-    image: {
-      src: "/moments/USF.png",
-      alt: "University of South Florida logo",
-      kind: "logo",
+    photo: {
+      src: "/moments/usf-marshall-center.jpg",
+      alt: "Bronze bull statues in front of the Marshall Student Center at USF",
+      width: 1024, height: 774,
+      credit: {
+        text: "Photo: USF13, CC BY-SA 4.0",
+        href: "https://commons.wikimedia.org/wiki/File:USF_Marshall_Student_Center_bulls.jpg",
+      },
     },
+    logo: {
+      src: "/moments/USF.png",
+      alt: "University of South Florida logo" },
   },
   {
     id: "inova-2025",
@@ -59,10 +93,9 @@ const achievements: Achievement[] = [
     date: "September 2025",
     description:
       "Won a Gold Medal at INOVA 2025 (49th International Invention Show) for ECO SMART RAIL TRANSIT, an AI-based railway safety monitoring system.",
-    image: {
+    photo: {
       src: "/moments/inova-2025.jpg",
       alt: "Gold medal from INOVA Zagreb 2025 on a red and white checked ribbon",
-      kind: "photo",
       width: 720, height: 960,
     },
     link: { href: "/certificates/inova-2025-certificate.jpg", label: "View certificate" },
@@ -72,7 +105,13 @@ const achievements: Achievement[] = [
     title: "First research publication",
     date: "September 2025",
     description:
-      "Published research in IJSRM comparing five machine-learning algorithms for predicting hotel booking cancellations; Random Forest reached 91.0% accuracy.",
+      "Published research in IJSRM comparing five machine-learning algorithms for predicting hotel booking cancellations; Random Forest reached 91.0% accuracy. Written with six co-authors.",
+    photo: {
+      src: "/moments/ijsrm-paper-2025.jpg",
+      alt: "First page of the paper, Application of Machine Learning Algorithms in Prediction of Hotel Booking Cancellation",
+      width: 995, height: 650,
+    },
+    link: { href: "https://ijsrm.net/index.php/ijsrm/article/view/6631", label: "Read the paper" },
   },
   {
     id: "volunteering-2025",
@@ -80,10 +119,9 @@ const achievements: Achievement[] = [
     date: "August 2025",
     description:
       "Helped organize lunches and folk games for eight families at SOS Children's Village Hanoi, and joined the Green Summer 2025 volunteer campaign in Chế Tạo, Lào Cai.",
-    image: {
+    photo: {
       src: "/moments/sos-village-2025.jpg",
       alt: "Khanh receiving a certificate of appreciation",
-      kind: "photo",
       width: 463, height: 491,
     },
   },
@@ -93,10 +131,9 @@ const achievements: Achievement[] = [
     date: "July 2025",
     description:
       "Our team of four won a Gold Medal at the World Invention Creativity Olympic for a robotic arm that helps people with limited hand function. It responds to foot gestures on camera and spoken commands such as \"grasp\" and \"release\".",
-    image: {
+    photo: {
       src: "/moments/wico-2025.jpg",
       alt: "Khanh at booth D3 in front of the AI-Activated Robotic Arm poster",
-      kind: "photo",
       width: 720, height: 960,
     },
     link: { href: "/certificates/wico-2025-certificate.jpg", label: "View certificate" },
@@ -107,10 +144,9 @@ const achievements: Achievement[] = [
     date: "May 2025",
     description:
       "Won a Gold Medal at the Advanced Innovation Global Competition for a machine-learning system that detects diabetic retinopathy from retinal images.",
-    image: {
+    photo: {
       src: "/moments/aigc-2025.jpg",
       alt: "Four students in formal clothes holding certificates on stage, beside a competition official",
-      kind: "photo",
       width: 819, height: 744,
     },
     link: { href: "/certificates/aigc-2025-certificate.jpg", label: "View certificate" },
@@ -121,10 +157,9 @@ const achievements: Achievement[] = [
     date: "2024",
     description:
       "Worked on logistics for the science fair run by my high school's Society of Open Science, as a member of its logistics department.",
-    image: {
+    photo: {
       src: "/moments/science-fair-2024.jpg",
       alt: "The Science Fair 2024 organizing team in front of the purple FeliCity banner",
-      kind: "photo",
       width: 1400, height: 821,
     },
   },
@@ -161,8 +196,7 @@ export default function PortfolioAchievements() {
         >
           <ol className="divide-y divide-light-grey/60">
             {group.items.map((a) => {
-              const photo = a.image?.kind === "photo" ? a.image : undefined;
-              const logo = a.image?.kind === "logo" ? a.image : undefined;
+              const { photo, logo } = a;
               return (
                 <li
                   key={a.id}
@@ -199,14 +233,27 @@ export default function PortfolioAchievements() {
                     )}
                   </div>
                   {photo && (
+                    <div className="max-w-sm self-start md:max-w-none">
                     <Image
                       src={photo.src}
                       alt={photo.alt}
                       width={photo.width}
                       height={photo.height}
                       sizes="(min-width: 768px) 272px, (min-width: 420px) 384px, 100vw"
-                      className="h-auto w-full max-w-sm self-start rounded-lg bg-off-white md:max-w-none"
+                      className="h-auto w-full rounded-lg bg-off-white"
                     />
+                    {photo.credit && (
+                      <a
+                        href={photo.credit.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex min-h-11 items-center rounded-sm text-xs text-cool-grey underline decoration-cool-grey/50 underline-offset-4 hover:text-off-black ${focusRing}`}
+                      >
+                        {photo.credit.text}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    )}
+                    </div>
                   )}
                 </li>
               );

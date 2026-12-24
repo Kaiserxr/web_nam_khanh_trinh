@@ -26,7 +26,7 @@ export const experiences: Experience[] = [
       "Repeat main comparisons across three random seeds and log every result, including the ideas that failed.",
     ],
     logo: "/logos/era-lab.png",
-    link: { href: "/portfolio#diver-detection", label: "See the results" },
+    link: { href: "/portfolio/diver-detection", label: "See the research" },
   },
   {
     date: "October 2026 - Present",
