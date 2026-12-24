@@ -36,6 +36,7 @@ const achievements: Achievement[] = [
     description:
       "Competed for the University of South Florida at the 2026 ICPC North America Southeast Regional, a regional round of the international college programming contest, and earned an Honorable Mention.",
     link: { href: "/certificates/icpc-2026-certificate.jpg", label: "View certificate" },
+    logo: { src: "/logos/icpc.png", alt: "ICPC logo" },
     photo: {
       src: "/moments/icpc-2026.jpg",
       alt: "Nine students in matching navy contest shirts by a lake on the FIU campus",
@@ -96,6 +97,7 @@ const achievements: Achievement[] = [
     date: "September 2025",
     description:
       "Won a Gold Medal at INOVA 2025 (49th International Invention Show) for ECO SMART RAIL TRANSIT, an AI-based railway safety monitoring system.",
+    logo: { src: "/logos/inova.png", alt: "INOVA Zagreb International Invention Show logo" },
     photo: {
       src: "/moments/inova-2025.jpg",
       alt: "Gold medal from INOVA Zagreb 2025 on a red and white checked ribbon",
@@ -134,6 +136,7 @@ const achievements: Achievement[] = [
     date: "July 2025",
     description:
       "Our team of four won a Gold Medal at the World Invention Creativity Olympic for a robotic arm that helps people with limited hand function. It responds to foot gestures on camera and spoken commands such as \"grasp\" and \"release\".",
+    logo: { src: "/logos/wico.png", alt: "World Invention Creativity Olympic logo" },
     photo: {
       src: "/moments/wico-2025.jpg",
       alt: "Khanh at booth D3 in front of the AI-Activated Robotic Arm poster",
@@ -147,6 +150,7 @@ const achievements: Achievement[] = [
     date: "May 2025",
     description:
       "Won a Gold Medal at the Advanced Innovation Global Competition for a machine-learning system that detects diabetic retinopathy from retinal images.",
+    logo: { src: "/logos/aigc.png", alt: "Advanced Innovation Global Competition logo" },
     photo: {
       src: "/moments/aigc-2025.jpg",
       alt: "Four students in formal clothes holding certificates on stage, beside a competition official",
@@ -160,6 +164,7 @@ const achievements: Achievement[] = [
     date: "2024",
     description:
       "Worked on logistics for the science fair run by my high school's Society of Open Science, as a member of its logistics department.",
+    logo: { src: "/logos/society-of-open-science.png", alt: "Society of Open Science logo" },
     photo: {
       src: "/moments/science-fair-2024.jpg",
       alt: "The Science Fair 2024 organizing team in front of the purple FeliCity banner",
@@ -180,6 +185,7 @@ const achievements: Achievement[] = [
     group: "High school",
     description:
       "Member of the logistics department at Hanoi-Amsterdam High School's astronomy club.",
+    logo: { src: "/logos/amstronomy.png", alt: "Amstronomy logo" },
     photo: {
       src: "/moments/amstronomy.jpg",
       alt: "Hands fitting a printed full moon into a painted cardboard frame at a club craft table",
@@ -194,6 +200,7 @@ const achievements: Achievement[] = [
     group: "High school",
     description:
       "In charge of teaching chess and running tournaments for Hanoi-Amsterdam High School's chess club, as a Member of Expertise.",
+    logo: { src: "/logos/ams-chess.png", alt: "Ams Chess Academy logo" },
     photo: {
       src: "/moments/ams-chess-game.jpg",
       alt: "Khanh playing a timed chess game in the school hall, with more games at the tables behind",
