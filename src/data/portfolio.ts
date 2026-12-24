@@ -18,6 +18,11 @@ export interface PortfolioProject {
   points: string[];
   tools: string[];
   links: { href: string; label: string }[];
+  // Optional pair of pictures, side by side. Put files in /public/portfolio.
+  images?: {
+    items: { src: string; alt: string; label: string }[];
+    note?: string;
+  };
   // Optional small results table. `best` marks the row to notice.
   results?: {
     caption: string;
@@ -54,6 +59,13 @@ export const portfolio: PortfolioProject[] = [
         label: "Full results log",
       },
     ],
+    images: {
+      items: [
+        { src: "/diver/tilted.jpg", alt: "Diver leaning forward above a rocky floor", label: "What the camera sees" },
+        { src: "/portfolio/sonar-tilted.png", alt: "The same diver as a cloud of orange sonar points inside a box", label: "What the sonar sees" },
+      ],
+      note: "The same moment from both sensors. The model has to find the box.",
+    },
     results: {
       caption: "Detection score (AP3D@0.35), higher is better",
       rows: [
@@ -74,22 +86,30 @@ export const portfolio: PortfolioProject[] = [
       "Virtual Olympic events played by a neural network wired from a real fruit-fly connectome: 135 neurons and 2,770 connections.",
     points: [
       "Built the Archery and Steeplechase events and trained the fly's inputs and outputs for both with an evolution strategy, leaving its wiring untouched.",
-      "The trained steeplechase fly clears all 12 barriers in 141.0 seconds, though it splashes in all four water pits. The untrained one never leaves the start.",
+      "The trained steeplechase fly clears all 12 barriers in 141.0 seconds, though it splashes in all four water pits. The untrained one stops after about 3 of the 600 body lengths.",
       "Wrote the ablation experiment, which removes chosen neurons and compares the effect with 50 random removals.",
     ],
     tools: ["Python", "NumPy", "SciPy", "Evolution Strategies"],
     links: [
-      { href: "https://github.com/Kaiserxr/flympics", label: "Code" },
-      { href: "https://github.com/Kaiserxr/flympics/blob/main/docs/evolution-training.md", label: "How the training works" },
+      { href: "https://flympics.vercel.app", label: "Run the fly" },
+      { href: "https://github.com/bekhruzmd/flympics", label: "Team code" },
+      { href: "https://github.com/bekhruzmd/flympics/blob/main/docs/evolution-training.md", label: "How the training works" },
     ],
+    images: {
+      items: [
+        { src: "/portfolio/flympics-archery.jpg", alt: "A 3D fruit fly facing two archery targets. The trained fly's arrows sit near the center.", label: "Archery" },
+        { src: "/portfolio/flympics-steeplechase.jpg", alt: "3D fruit flies racing on a red track, the trained fly in mid-air over a barrier", label: "Steeplechase" },
+      ],
+      note: "My two events on the team's website. The fly's body is a real micro-CT scan from NeuroMechFly.",
+    },
     results: {
       caption: "Archery, average points out of 60",
       rows: [
-        { label: "Untrained fly", value: "42.0" },
-        { label: "Trained fly", value: "55.2", best: true },
+        { label: "Untrained fly", value: "41.4" },
+        { label: "Trained fly", value: "55.0", best: true },
         { label: "Hand-written rule that knows the physics", value: "59.9" },
       ],
-      note: "Averaged over 100 wind conditions not used in training.",
+      note: "Averaged over 100 wind conditions not used in training. A teammate later tuned the connections too, reaching 58.4.",
     },
   },
   {

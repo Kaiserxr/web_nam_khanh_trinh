@@ -22,7 +22,7 @@ A Computer Science student focused on AI, whose record predates college and is e
 - **Award-winning applied AI:** three international Gold Medals for computer-vision projects (Singapore, Korea, Croatia, 2025).
 - **Published researcher:** IJSRM paper (September 2025) comparing five ML algorithms for hotel booking cancellation prediction; Random Forest reached 91.0% accuracy.
 - **AI that touches hardware:** YOLO object detection driving a robotic arm; AI railway safety monitoring (Arduino, Raspberry Pi).
-- **Competitive programming:** Technical Lead, Society of Competitive Programmers, USF (October 2026 – present): runs workshops, authors contest problems, hosts club contests; selected to compete for USF at ICPC 2026.
+- **Competitive programming:** Technical Lead, Society of Competitive Programmers, USF (October 2026 – present): runs workshops, authors contest problems, hosts club contests; competed for USF at the 2026 ICPC North America Southeast Regional (Honorable Mention).
 
 ## Operating Context
 

@@ -51,7 +51,7 @@ export const site = {
       },
       {
         title: "Technical Lead, SCP",
-        detail: "Society of Competitive Programmers, USF. Selected for ICPC 2026",
+        detail: "Society of Competitive Programmers, USF. Honorable Mention at the ICPC Southeast Regional, 2026",
       },
     ],
     // Buttons. The resume button uses the first entry in `documents` below.

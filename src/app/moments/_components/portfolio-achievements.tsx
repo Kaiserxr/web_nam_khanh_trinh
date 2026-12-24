@@ -29,10 +29,11 @@ type Achievement = {
 const achievements: Achievement[] = [
   {
     id: "icpc-2026",
-    title: "ICPC 2026 at FIU",
+    title: "Honorable Mention at the ICPC Southeast Regional",
     date: "November 2026",
     description:
-      "Traveled to Florida International University in Miami with the USF group for ICPC, the international college programming contest.",
+      "Competed for the University of South Florida at the 2026 ICPC North America Southeast Regional, a regional round of the international college programming contest, and earned an Honorable Mention.",
+    link: { href: "/certificates/icpc-2026-certificate.jpg", label: "View certificate" },
     photo: {
       src: "/moments/icpc-2026.jpg",
       alt: "Nine students in matching navy contest shirts by a lake on the FIU campus",

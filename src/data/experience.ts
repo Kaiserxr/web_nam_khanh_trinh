@@ -38,8 +38,9 @@ export const experiences: Experience[] = [
       "Design and lead technical workshops on algorithms, data structures, and competitive programming strategy.",
       "Author and review contest problems, test cases, and editorials for correctness and difficulty balance.",
       "Help host and run club coding contests, managing problem sets and contest logistics.",
-      "Selected to compete for the University of South Florida at ICPC 2026.",
+      "Competed for the University of South Florida at the 2026 ICPC North America Southeast Regional and earned an Honorable Mention.",
     ],
+    link: { href: "/certificates/icpc-2026-certificate.jpg", label: "ICPC certificate" },
   },
   {
     date: "September 2025",

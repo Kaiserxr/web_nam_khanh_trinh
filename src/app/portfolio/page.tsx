@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon } from "@radix-ui/react-icons";
 import { PageShell, PageHeader } from "@/components/PageShell";
@@ -97,6 +98,31 @@ const PortfolioPage: React.FC = () => (
               <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-off-black/90">
                 {project.summary}
               </p>
+
+              {project.images && (
+                <figure className="mt-8">
+                  <div className="grid gap-x-4 gap-y-6 sm:grid-cols-2">
+                    {project.images.items.map((image) => (
+                      <div key={image.src}>
+                        <Image
+                          src={image.src}
+                          alt={image.alt}
+                          width={1280}
+                          height={720}
+                          sizes="(min-width: 1152px) 400px, (min-width: 640px) 46vw, 100vw"
+                          className="h-auto w-full rounded-lg bg-off-white"
+                        />
+                        <p className="mt-2 text-sm font-medium text-off-black">{image.label}</p>
+                      </div>
+                    ))}
+                  </div>
+                  {project.images.note && (
+                    <figcaption className="mt-2 max-w-[62ch] text-sm leading-snug text-cool-grey">
+                      {project.images.note}
+                    </figcaption>
+                  )}
+                </figure>
+              )}
 
               <Evidence project={project} />
 
