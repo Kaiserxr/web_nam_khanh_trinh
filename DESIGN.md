@@ -204,7 +204,7 @@ Up to four items, each a hairline over a 600-weight Moon Text title and a one-li
 - Headline h1, optional lede (1.125rem Ash Text, 60ch), optional actions, a hairline below. Never a coloured bar under the title.
 
 ### Experience timeline (signature)
-A single left spine (1px Graphite Raised) with the date in a right-aligned column beside it. Nodes are 14px circles: filled Ember Coral for a current role (with a screen-reader "current role"), hollow Slate Line for past ones. Each entry shows title, organisation with an optional 20px logo, description (skipped when empty or when it repeats the first bullet), every bullet with a short dash marker, an optional evidence link, then every tool as a chip. Nothing is hidden behind toggles.
+A single left spine (1px Graphite Raised) with the date in a right-aligned column beside it. Nodes are 14px circles: filled Ember Coral for a current role (with a screen-reader "current role"), hollow Slate Line for past ones. Each entry shows title, organisation, an optional 40px logo mark beside them (same size as on Moments), description (skipped when empty or when it repeats the first bullet), every bullet with a short dash marker, an optional evidence link, then every tool as a chip. Nothing is hidden behind toggles.
 
 ### Moments timeline
 Moments are grouped by year in bands (the year is the sticky label) and listed together, newest first, separated by faint hairlines; they are never revealed one per screen. A moment's optional image has a kind: a **logo** renders as a 40px mark on a Graphite Surface tile beside the title; a **photo** renders at 5:4, cropped to fill, in a 17rem column to the right on desktop and full width below the text on phones. Every image carries real alt text.

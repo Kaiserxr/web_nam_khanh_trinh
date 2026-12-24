@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import type { Experience } from "@/data/experience";
 import SourceLink from "@/components/SourceLink";
 
@@ -34,23 +35,24 @@ const TimelineNode: React.FC<{ experience: Experience; isLast?: boolean }> = ({
           }`}
         />
 
-        <h2 className="text-xl font-semibold tracking-tight text-off-black sm:text-2xl">
-          {title}
-          {current && <span className="sr-only"> (current role)</span>}
-        </h2>
-        <p className="mt-1.5 flex items-center gap-2 text-sm font-medium text-off-black/90">
+        <div className="flex items-start gap-3">
           {logo && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <Image
               src={logo}
               alt=""
-              width={20}
-              height={20}
-              className="h-5 w-5 rounded-sm bg-white object-contain"
+              width={40}
+              height={40}
+              className="mt-0.5 h-10 w-10 shrink-0 rounded-md bg-white object-contain"
             />
           )}
-          <span>{company}</span>
-        </p>
+          <div className="min-w-0">
+            <h2 className="text-xl font-semibold tracking-tight text-off-black sm:text-2xl">
+              {title}
+              {current && <span className="sr-only"> (current role)</span>}
+            </h2>
+            <p className="mt-1 text-sm font-medium text-off-black/90">{company}</p>
+          </div>
+        </div>
 
         {showDescription && (
           <p className="mt-4 max-w-[62ch] leading-relaxed text-dark-grey">

@@ -40,12 +40,14 @@ export const experiences: Experience[] = [
       "Help host and run club coding contests, managing problem sets and contest logistics.",
       "Competed for the University of South Florida at the 2026 ICPC North America Southeast Regional and earned an Honorable Mention.",
     ],
+    logo: "/moments/SCP.jpg",
     link: { href: "/certificates/icpc-2026-certificate.jpg", label: "ICPC certificate" },
   },
   {
     date: "September 2025",
     title: "Published Researcher",
     company: "IJSRM (International Journal of Scientific Research and Management)",
+    logo: "/logos/ijsrm.png",
     link: { href: "https://ijsrm.net/index.php/ijsrm/article/view/6631", label: "Read the paper" },
     description:
       "Published research comparing five machine-learning algorithms for predicting hotel booking cancellations; Random Forest reached 91.0% accuracy.",
@@ -68,6 +70,7 @@ export const experiences: Experience[] = [
       "AI-Activated Robotic Arm (team of four): object detection driving an arm for people with limited hand function; Gold Medal, World Invention Creativity Olympic and Conference, Korea (July 2025).",
       "ECO SMART RAIL TRANSIT: AI railway safety monitoring with YOLO; Gold Medal, INOVA 2025, Croatia (September 2025).",
     ],
+    logo: "/logos/hanoi-amsterdam.png",
     link: { href: "/moments#inova-2025", label: "Photos and certificates" },
   },
 ];

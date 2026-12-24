@@ -48,7 +48,7 @@ A Computer Science student focused on AI, whose record predates college and is e
 
 - Resume PDF: `public/documents/print.pdf`.
 - CV data (`src/data/cv.json`): education (USF; Hanoi-Amsterdam High School for the Gifted, SAT 1530 / superscore 1570, IELTS 7.5), projects, awards.
-- ERA Lab logo: `public/logos/era-lab.png` (200×200 PNG on white).
+- ERA Lab logo: `public/logos/era-lab.png` (200×200 PNG on white). Every Experience role and most Moments carry their organization's logo from `public/logos/`; the Hanoi-Amsterdam emblem comes from Wikimedia Commons (public domain), the IJSRM one from the journal's site.
 - Experience timeline (`src/data/experience.ts`, entries may carry an optional `logo`): ERA Lab Research Assistant, SCP Technical Lead, IJSRM publication, 2025 AI & robotics projects with Gold Medals.
 - Photos in `public/moments/`: the three medal events, SOS Children's Village, Science Fair 2024, the high-school chess and astronomy clubs, plus SCP and USF logos. Khanh is the presenter in the SCP workshop photo: the first workshop Khanh led, not the club's first. Gold certificates in `public/certificates/`. The WICO award was won by a team of four; say so.
 - Do not publish from the owner's photo folder: certificates showing a birth date or home address, or close-ups of children.
