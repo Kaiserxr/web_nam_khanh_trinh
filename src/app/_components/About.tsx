@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon } from "@radix-ui/react-icons";
 import { site } from "@/data/site";
@@ -31,20 +30,11 @@ const About: React.FC = () => {
           </Link>
         </header>
 
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-          <Image
-            src={site.avatar}
-            alt={`Portrait of ${site.name}`}
-            width={96}
-            height={96}
-            className="h-24 w-24 shrink-0 rounded-full object-cover"
-          />
-          <div>
-            <p className="max-w-[62ch] text-lg leading-relaxed text-off-black">
-              {site.aboutMe}
-            </p>
-            <SocialLinks className="mt-5" emailAsAddress />
-          </div>
+        <div>
+          <p className="max-w-[62ch] text-lg leading-relaxed text-off-black">
+            {site.aboutMe}
+          </p>
+          <SocialLinks className="mt-5" emailAsAddress />
         </div>
       </div>
     </section>

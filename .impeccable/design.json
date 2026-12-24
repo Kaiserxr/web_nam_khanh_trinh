@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-06T22:59:47.279Z",
+  "generatedAt": "2026-12-24T00:22:49.120Z",
   "title": "Design System: Khanh N. Trinh",
   "extensions": {
     "colorMeta": {
@@ -267,7 +267,7 @@
     "rules": [
       {
         "name": "The Ember Rule",
-        "body": "Ember Coral fills at most one element per screen, and that element is the primary action. Small coral marks (outcome icons, current-role nodes, the active-nav underline, focus rings) are allowed because they signal state, not emphasis. A second coral fill on one screen is always wrong.",
+        "body": "Ember Coral fills at most one element per screen, and that element is the primary action. Small coral marks (outcome icons, current-role nodes, the active-nav underline, focus rings, the detection brackets around the home portrait) are allowed because they signal state, not emphasis. A second coral fill on one screen is always wrong.",
         "section": "colors"
       },
       {
@@ -303,6 +303,7 @@
     "donts": [
       "**Don't** put a slogan or eyebrow label above or in place of the name on the home page.",
       "**Don't** add a second coral-filled element to a screen.",
+      "**Don't** hide the portrait or sonar artwork on phones; without them the first screen is only text on black.",
       "**Don't** add drop shadows, glows or card stacks; this system is flat.",
       "**Don't** reintroduce the legacy light neumorphic `.btn` or the card styles in `experience/_components/styles/card.css` and `portfolio/_components/styles/card.css`; they belong to the old light theme.",
       "**Don't** use the unused `highlight-teal` (#008080) or `highlight-purple` (#673AB7) tokens.",

@@ -1,7 +1,7 @@
 import React from "react";
 
-// A static forward-looking-sonar fan: range rings, bearing lines, a scatter of
-// returns, and one detected object boxed in Ember Coral. Decorative only.
+// A static forward-looking-sonar fan: range rings, bearing lines and a scatter
+// of returns. Decorative only; HeroPortrait places the "detected object" on it.
 // Points come from a seeded generator so server and client render the same.
 
 function mulberry32(seed: number) {
@@ -14,7 +14,7 @@ function mulberry32(seed: number) {
   };
 }
 
-const W = 480;
+const W = 720; // wide enough for the full 120° fan
 const H = 440;
 const APEX = { x: W / 2, y: H - 20 };
 const MAX_R = 400;
@@ -50,19 +50,8 @@ function buildField() {
   };
 
   const returns = [...echo(300, -0.55, 0.22, 26), ...echo(190, 0.62, 0.16, 18)];
-  const target = echo(245, 0.08, 0.2, 30);
 
-  const xs = target.map((p) => p.x);
-  const ys = target.map((p) => p.y);
-  const pad = 10;
-  const box = {
-    x: Math.min(...xs) - pad,
-    y: Math.min(...ys) - pad,
-    w: Math.max(...xs) - Math.min(...xs) + pad * 2,
-    h: Math.max(...ys) - Math.min(...ys) + pad * 2,
-  };
-
-  return { noise, returns, target, box };
+  return { noise, returns };
 }
 
 const field = buildField();
@@ -77,8 +66,6 @@ const arcPath = (r: number) => {
 const SonarField: React.FC<{ className?: string }> = ({ className }) => {
   const rings = [100, 200, 300, MAX_R];
   const bearings = [-HALF_FAN, -HALF_FAN / 2, 0, HALF_FAN / 2, HALF_FAN];
-  const { box } = field;
-  const tick = 10;
 
   return (
     <svg
@@ -112,20 +99,6 @@ const SonarField: React.FC<{ className?: string }> = ({ className }) => {
         {field.returns.map((p, i) => (
           <circle key={i} cx={round(p.x)} cy={round(p.y)} r={round(p.s)} opacity={round(p.o * 100) / 100} />
         ))}
-      </g>
-
-      <g fill="#FF7043">
-        {field.target.map((p, i) => (
-          <circle key={i} cx={round(p.x)} cy={round(p.y)} r={round(p.s)} opacity={round(p.o * 100) / 100} />
-        ))}
-      </g>
-
-      {/* Detection brackets: corners only, like a bounding box overlay */}
-      <g stroke="#FF7043" strokeWidth="1.5" fill="none" strokeLinecap="square">
-        <path d={`M ${round(box.x)} ${round(box.y + tick)} V ${round(box.y)} H ${round(box.x + tick)}`} />
-        <path d={`M ${round(box.x + box.w - tick)} ${round(box.y)} H ${round(box.x + box.w)} V ${round(box.y + tick)}`} />
-        <path d={`M ${round(box.x + box.w)} ${round(box.y + box.h - tick)} V ${round(box.y + box.h)} H ${round(box.x + box.w - tick)}`} />
-        <path d={`M ${round(box.x + tick)} ${round(box.y + box.h)} H ${round(box.x)} V ${round(box.y + box.h - tick)}`} />
       </g>
 
       <circle cx={APEX.x} cy={APEX.y} r="3" fill="#9AA4AE" fillOpacity="0.5" />

@@ -121,7 +121,7 @@ A low-light neutral ramp with a single warm accent.
 Token naming in `tailwind.config.ts` is inherited from an earlier light theme and reads inverted: `off-black` is Moon Text, `off-white` is Graphite Surface, `light-grey` is Graphite Raised, `dark-grey` is Ash Text, `cool-grey` is Slate Line, `highlight-orange` is Ember Coral, `page` is Night Page. Use the Tailwind names in code; use the names above when describing the system.
 
 ### Named Rules
-**The Ember Rule.** Ember Coral fills at most one element per screen, and that element is the primary action. Small coral marks (outcome icons, current-role nodes, the active-nav underline, focus rings) are allowed because they signal state, not emphasis. A second coral fill on one screen is always wrong.
+**The Ember Rule.** Ember Coral fills at most one element per screen, and that element is the primary action. Small coral marks (outcome icons, current-role nodes, the active-nav underline, focus rings, the detection brackets around the home portrait) are allowed because they signal state, not emphasis. A second coral fill on one screen is always wrong.
 
 **The One Theme Rule.** The site is dark only (`<html class="dark">`). Do not introduce light sections or light-theme components.
 
@@ -149,7 +149,7 @@ Token naming in `tailwind.config.ts` is inherited from an earlier light theme an
 
 Left-aligned editorial composition inside a `max-w-6xl` (72rem) container, with 16px side padding on mobile, 24px at sm and 32px at lg.
 
-**Home first screen:** a full-viewport column, vertically centred, in reading order: name (display), intro (Ash Text, 34rem measure), the goal line (Moon Text, 500), then the action row (primary + secondary button), then up to four proof points in a two-column grid (each topped by a hairline), then profile links with the tagline at the right end of the same row. The action row must sit above the fold at 375×812 (currently at about 323px) and well inside the first screen on desktop. The sonar illustration sits behind the content on the right from 1280px up.
+**Home first screen:** full viewport, vertically centred. The portrait opens it: above the name below 1024px (128px, 160px from 640px), in a right-hand column beside the text from 1024px (288px). The text then runs in reading order: name (display), intro (Ash Text, 34rem measure), the goal line (Moon Text, 500), then the action row (primary + secondary button), then up to four proof points in a two-column grid (each topped by a hairline), then profile links with the tagline at the right end of the same row. The action row must sit above the fold at 375×812 (currently at about 478px, and also clear on a 375×667 phone) and well inside the first screen on desktop. The sonar fan sits behind the portrait at every size.
 
 **Inner pages** share one frame (`src/components/PageShell.tsx`): fixed navbar; a **page header** (headline h1, optional lede at 60ch in Ash Text, optional actions, then a hairline); then content in **bands**: a 15rem label column (sticky at `top-28` on desktop) beside a fluid content column, collapsing to one column below 1024px. Inside a band, list rows put a narrower meta column (dates, places: 8.5–11.5rem) beside the content. Rows are separated by hairlines, never by cards.
 
@@ -182,6 +182,9 @@ The quiet outbound link that lets a recruiter check a claim (`src/components/Sou
 
 ### Chips
 - **Style:** small pills (0.75rem, 500) on Graphite Raised with Moon Text, 4px × 10px. Used for tools on Experience entries.
+
+### Hero portrait (signature)
+The owner's pencil portrait as the object the sonar has locked onto (`HeroPortrait.tsx`): a circular image framed by four Ember Coral corner brackets, with the sonar fan (range rings, bearings, scattered returns) behind it. The fan is drawn full width and masked so it fades out before reaching text: downward on phones and tablets, leftward on desktop. The portrait appears once on the home page, never repeated further down.
 
 ### Proof points (home)
 Up to four items, each a hairline over a 600-weight Moon Text title and a one-line Ash Text detail at 0.875rem. Two columns from 640px.
@@ -220,6 +223,7 @@ Hairline top border on Night Page; name and one-line role, profile links, a two-
 ### Don't:
 - **Don't** put a slogan or eyebrow label above or in place of the name on the home page.
 - **Don't** add a second coral-filled element to a screen.
+- **Don't** hide the portrait or sonar artwork on phones; without them the first screen is only text on black.
 - **Don't** add drop shadows, glows or card stacks; this system is flat.
 - **Don't** reintroduce the legacy light neumorphic `.btn` or the card styles in `experience/_components/styles/card.css` and `portfolio/_components/styles/card.css`; they belong to the old light theme.
 - **Don't** use the unused `highlight-teal` (#008080) or `highlight-purple` (#673AB7) tokens.
