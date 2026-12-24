@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Medal, BookOpen, Radar, type LucideIcon } from "lucide-react";
 import { ArrowRightIcon } from "@radix-ui/react-icons";
@@ -45,7 +46,11 @@ const SelectedWork: React.FC = () => {
             return (
               <li
                 key={work.title}
-                className="grid gap-x-8 gap-y-3 py-8 md:grid-cols-[8.5rem_minmax(0,1fr)]"
+                className={`grid gap-x-8 gap-y-3 py-8 ${
+                  work.photo
+                    ? "md:grid-cols-[8.5rem_minmax(0,1fr)_10rem]"
+                    : "md:grid-cols-[8.5rem_minmax(0,1fr)]"
+                }`}
               >
                 <div className="flex gap-2 text-sm md:block">
                   <p className="font-medium tabular-nums text-off-black">
@@ -93,6 +98,23 @@ const SelectedWork: React.FC = () => {
                     </p>
                   )}
                 </div>
+
+                {work.photo && (
+                  <div
+                    className={`relative mt-2 aspect-[4/3] w-full max-w-sm self-start overflow-hidden rounded-lg bg-off-white md:mt-0 ${
+                      work.photo.wide ? "md:aspect-[11/10]" : "md:aspect-[4/5]"
+                    }`}
+                  >
+                    <Image
+                      src={work.photo.src}
+                      alt={work.photo.alt}
+                      fill
+                      sizes="(min-width: 768px) 160px, (min-width: 420px) 384px, 100vw"
+                      className="object-cover"
+                      style={{ objectPosition: work.photo.focus }}
+                    />
+                  </div>
+                )}
               </li>
             );
           })}

@@ -70,7 +70,7 @@ export const site = {
   // The /about page: short facts beside your photo, then your story.
   // Each string in `story` is one paragraph.
   aboutFacts: [
-    { label: "Full name", value: "Nam Khanh Trinh (Trinh Nam Khanh in Vietnamese). Khanh is my first name." },
+    { label: "Full name", value: "Nam Khanh Trinh (Trịnh Nam Khánh in Vietnamese). Khanh is my first name." },
     { label: "From", value: "Hanoi, Vietnam" },
     { label: "Based in", value: "Tampa, Florida" },
     { label: "Studying", value: "B.S. Computer Science, University of South Florida" },

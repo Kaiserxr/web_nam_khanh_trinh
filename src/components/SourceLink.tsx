@@ -7,14 +7,14 @@ const linkClass =
 
 /**
  * Quiet link to the evidence behind a claim (a paper, a repo, a results page).
- * Links that start with "/" stay on this site; others open in a new tab.
+ * Pages on this site open in place; other sites and files (certificates) open in a new tab.
  */
 const SourceLink: React.FC<{ href: string; label: string; className?: string }> = ({
   href,
   label,
   className = "",
 }) =>
-  href.startsWith("/") ? (
+  href.startsWith("/") && !/\.\w+$/.test(href) ? (
     <Link href={href} className={`${linkClass} ${className}`}>
       {label}
       <ArrowRightIcon className="h-3.5 w-3.5 text-dark-grey" aria-hidden="true" />

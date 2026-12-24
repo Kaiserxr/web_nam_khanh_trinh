@@ -189,6 +189,9 @@ The owner's pencil portrait as the object the sonar has locked onto (`HeroPortra
 ### Portfolio entry
 One band per project: date and context in the 15rem label column, then title (h2), one-sentence summary, evidence, what was done, tools, source links. Evidence is either a small hairline results table (best row in Primary Text semibold, the rest Secondary Text, tabular numerals, a note on how it was measured) or a worked example, such as the tagged sentence whose English words carry a coral underline. No cards, thumbnails or stock art.
 
+### Event photos
+Real photos only, `rounded-lg`, no filter, caption or frame. Moments shows them at their own proportions in a 17rem right column (full width up to 24rem on phones); Selected work crops them to 4:5 in a 10rem column, or 11:10 for group photos (4:3 on phones), keeping the medal or every person in view. Each medal links to its certificate.
+
 ### Proof points (home)
 Up to four items, each a hairline over a 600-weight Moon Text title and a one-line Ash Text detail at 0.875rem. Two columns from 640px.
 

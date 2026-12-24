@@ -61,7 +61,7 @@
           "title": "AI-Activated Robotic Arm",
           "time": "2025 – July 2025",
           "content": [
-            "Developed the AI and programming components of a computer-vision-driven robotic arm, using an object-detection model to trigger physical arm movements based on detection results.",
+            "In a team of four, developed the AI and programming components of a computer-vision-driven robotic arm for people with limited hand function, using an object-detection model to trigger physical arm movements based on detection results.",
             "Trained an object-detection model using the Ultralytics YOLO framework and wrote integration code connecting model predictions to robotic-arm behavior.",
             "Presented the system at the World Invention Creativity Olympic and Conference in Korea, receiving a Gold Medal."
           ]

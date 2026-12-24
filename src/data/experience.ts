@@ -64,8 +64,9 @@ export const experiences: Experience[] = [
     techStack: ["Python", "Ultralytics YOLO", "Computer Vision", "Object Detection", "Arduino", "Raspberry Pi"],
     bulletPoints: [
       "Diabetic Retinopathy Detection: ML pipeline for retinal fundus images; Gold Medal, Advanced Innovation Global Competition, Singapore (May 2025).",
-      "AI-Activated Robotic Arm: YOLO object detection driving robotic-arm movement; Gold Medal, World Invention Creativity Olympic and Conference, Korea (July 2025).",
+      "AI-Activated Robotic Arm (team of four): object detection driving an arm for people with limited hand function; Gold Medal, World Invention Creativity Olympic and Conference, Korea (July 2025).",
       "ECO SMART RAIL TRANSIT: AI railway safety monitoring with YOLO; Gold Medal, INOVA 2025, Croatia (September 2025).",
     ],
+    link: { href: "/moments#inova-2025", label: "Photos and certificates" },
   },
 ];

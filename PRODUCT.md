@@ -50,7 +50,8 @@ A Computer Science student focused on AI, whose record predates college and is e
 - CV data (`src/data/cv.json`): education (USF; Hanoi-Amsterdam High School for the Gifted, SAT 1530 / superscore 1570, IELTS 7.5), projects, awards.
 - ERA Lab logo: `public/logos/era-lab.png` (200×200 PNG on white).
 - Experience timeline (`src/data/experience.ts`, entries may carry an optional `logo`): ERA Lab Research Assistant, SCP Technical Lead, IJSRM publication, 2025 AI & robotics projects with Gold Medals.
-- Photos: `public/moments/SCP.jpg`, `public/moments/USF.png`.
+- Photos in `public/moments/`: the three medal events, SOS Children's Village, Science Fair 2024, plus SCP and USF logos. Gold certificates in `public/certificates/`. The WICO award was won by a team of four; say so.
+- Do not publish from the owner's photo folder: certificates showing a birth date or home address, or close-ups of children.
 - GitHub repos behind the portfolio: `diver3d-sva` (validation results in `docs/RESULTS.md`), `flympics` (team fork; Khanh built Archery, Steeplechase and the ablation experiment), `Codeswitch-vn`.
 - Socials: GitHub (Kaiserxr), LinkedIn.
 - Absent, and must not be fabricated: testimonials, employer references, project screenshots or demos, metrics beyond those in the CV data, internship history.

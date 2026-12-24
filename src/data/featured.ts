@@ -21,6 +21,10 @@ export interface FeaturedWork {
   tools?: string[];
   // Where a visitor can check the work (paper, repo, results page). Optional.
   link?: { href: string; label: string };
+  // Photo from /public/moments. Optional.
+  // `focus` is the part to keep when cropped, e.g. "50% 100%" for the bottom.
+  // `wide` is for landscape photos, so people at the edges stay in.
+  photo?: { src: string; alt: string; focus?: string; wide?: boolean };
 }
 
 export const featuredWork: FeaturedWork[] = [
@@ -51,6 +55,8 @@ export const featuredWork: FeaturedWork[] = [
     date: "Sep 2025",
     place: "Croatia",
     title: "ECO SMART RAIL TRANSIT",
+    photo: { src: "/moments/inova-2025.jpg", alt: "INOVA Zagreb 2025 gold medal on a red and white checked ribbon", focus: "50% 100%" },
+    link: { href: "/certificates/inova-2025-certificate.jpg", label: "View certificate" },
     description:
       "A computer-vision system for railway safety monitoring: an object-detection model trained to spot hazards on the tracks, from data preparation to evaluation.",
     outcome: "Gold Medal, INOVA 2025",
@@ -61,8 +67,10 @@ export const featuredWork: FeaturedWork[] = [
     date: "Jul 2025",
     place: "Korea",
     title: "AI-Activated Robotic Arm",
+    photo: { src: "/moments/wico-2025.jpg", alt: "Khanh in front of the AI-Activated Robotic Arm poster at WICO 2025 in Seoul" },
+    link: { href: "/certificates/wico-2025-certificate.jpg", label: "View certificate" },
     description:
-      "Trained an object-detection model and wrote the integration code that turns its detections into robotic-arm movements.",
+      "A robotic arm for people with limited hand function, controlled by foot gestures and voice, built by a team of four. I trained the object-detection model and wrote the code that turns its detections into arm movements.",
     outcome: "Gold Medal, World Invention Creativity Olympic",
     outcomeKind: "award",
     tools: ["Ultralytics YOLO", "Computer Vision", "Robotics"],
@@ -71,6 +79,8 @@ export const featuredWork: FeaturedWork[] = [
     date: "May 2025",
     place: "Singapore",
     title: "Diabetic Retinopathy Detection",
+    photo: { src: "/moments/aigc-2025.jpg", alt: "Award winners holding certificates on stage at AIGC Singapore 2025", wide: true },
+    link: { href: "/certificates/aigc-2025-certificate.jpg", label: "View certificate" },
     description:
       "A machine-learning pipeline that detects diabetic retinopathy from retinal fundus images, covering preprocessing, training and evaluation.",
     outcome: "Gold Medal, Advanced Innovation Global Competition",
