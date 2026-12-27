@@ -45,9 +45,9 @@ export const portfolio: PortfolioProject[] = [
     summary:
       "Finding divers in sparse 3D sonar point clouds. I compare 3D encoders on the Diver3D dataset to learn which one works best and whether pretraining on other sensors helps.",
     points: [
-      "Fine-tuning a pretrained transformer encoder, then adding data augmentation and weight averaging, raised validation AP3D@0.35 from 0.349 (the best earlier model) to about 0.57.",
+      "Fine-tuning a pretrained transformer encoder, then adding data augmentation, weight averaging and a full-rotation head, raised validation AP3D@0.35 from 0.349 (the best earlier model) to 0.650.",
       "Compared more than 100 training runs. Five pretrained encoders got the same recipe and three seeds each, and a 37M-parameter model tied with a 108M one.",
-      "Traced a failed idea to its cause: a full-rotation box head found 99% of divers in training frames but only 66% in validation, so it was overfitting.",
+      "Traced a failing idea to its cause and fixed it: a full-rotation box head found 99% of divers in training frames but only 66% in validation. Copy-paste training took it from 0.460 to 0.650.",
       "Next: fusing my sonar model with a teammate's camera model built on DINOv3.",
     ],
     tools: ["Python", "PyTorch", "OpenPCDet", "Point Clouds", "Transformers"],
@@ -72,7 +72,8 @@ export const portfolio: PortfolioProject[] = [
         { label: "Sparse convolution baseline", value: "0.315 ± 0.035" },
         { label: "Dense convolution", value: "0.349 ± 0.013" },
         { label: "Pretrained encoder", value: "0.434 ± 0.028" },
-        { label: "Same encoder, with augmentation and weight averaging", value: "0.569 ± 0.011", best: true },
+        { label: "Same encoder, with augmentation and weight averaging", value: "0.569 ± 0.011" },
+        { label: "Full-rotation head and copy-paste training", value: "0.650 ± 0.009", best: true },
       ],
       note: "Mean ± standard deviation over three seeds on the validation split. Not test-set results.",
     },

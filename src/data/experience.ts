@@ -22,7 +22,7 @@ export const experiences: Experience[] = [
     techStack: ["3D Sonar Detection", "Point Clouds", "Sparse Voxel Attention", "Fusion Architectures", "Deep Learning"],
     bulletPoints: [
       "Compare pretrained 3D encoders for detecting divers in sparse sonar point clouds, building on OpenPCDet.",
-      "Raised the validation score (AP3D@0.35) from 0.349 to about 0.57 by fine-tuning a pretrained encoder and adding data augmentation and weight averaging.",
+      "Raised the validation score (AP3D@0.35) from 0.349 to 0.650 by fine-tuning a pretrained encoder and adding data augmentation, weight averaging and a full-rotation head.",
       "Repeat main comparisons across three random seeds and log every result, including the ideas that failed.",
     ],
     logo: "/logos/era-lab.png",
@@ -45,12 +45,12 @@ export const experiences: Experience[] = [
   },
   {
     date: "September 2025",
-    title: "Published Researcher",
+    title: "Published Co-author",
     company: "IJSRM (International Journal of Scientific Research and Management)",
     logo: "/logos/ijsrm.png",
     link: { href: "https://ijsrm.net/index.php/ijsrm/article/view/6631", label: "Read the paper" },
     description:
-      "Published research comparing five machine-learning algorithms for predicting hotel booking cancellations; Random Forest reached 91.0% accuracy.",
+      "Published research, with six co-authors, comparing five machine-learning algorithms for predicting hotel booking cancellations; Random Forest reached 91.0% accuracy.",
     techStack: ["Python", "scikit-learn", "Pandas", "Machine Learning"],
     bulletPoints: [
       "Evaluated Random Forest, k-Nearest Neighbors, Naive Bayes, SVM, and Decision Tree to predict hotel booking cancellations.",
