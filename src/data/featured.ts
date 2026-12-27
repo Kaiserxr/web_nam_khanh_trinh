@@ -33,7 +33,7 @@ export const featuredWork: FeaturedWork[] = [
     place: "ERA Lab",
     title: "Diver Detection in 3D Sonar",
     description:
-      "Comparing pretrained 3D encoders for finding divers in sparse sonar point clouds. Fine-tuning and data augmentation raised the validation score (AP3D@0.35) from 0.349 to about 0.57.",
+      "Comparing pretrained 3D encoders for finding divers in sparse sonar point clouds. Fine-tuning, data augmentation and a full-rotation head raised the validation score (AP3D@0.35) from 0.349 to 0.650.",
     outcome: "Undergraduate Research Assistant, ERA Lab, USF",
     outcomeKind: "current",
     tools: ["PyTorch", "OpenPCDet", "Point Clouds", "Transformers"],
@@ -46,7 +46,7 @@ export const featuredWork: FeaturedWork[] = [
     title: "Predicting Hotel Booking Cancellations",
     description:
       "Compared five machine-learning algorithms on 36,300 customer records with 13 booking features; Random Forest outperformed k-NN, Naive Bayes, SVM and Decision Tree.",
-    outcome: "Published in IJSRM, September 2025",
+    outcome: "Published in IJSRM with six co-authors, September 2025",
     outcomeKind: "publication",
     metrics: ["91.0% accuracy", "36,300 records"],
     tools: ["Python", "scikit-learn", "Pandas"],

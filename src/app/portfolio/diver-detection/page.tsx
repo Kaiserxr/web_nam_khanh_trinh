@@ -12,7 +12,7 @@ import SonarViewer from "./_components/SonarViewer";
 export const metadata: Metadata = {
   title: "Diver Detection in 3D Sonar",
   description:
-    "How Khanh N. Trinh raised a 3D sonar diver detector from 0.315 to 0.569 AP3D@0.35 at ERA Lab: more than 100 training runs, what worked and what failed.",
+    "How Khanh N. Trinh raised a 3D sonar diver detector from 0.315 to 0.650 AP3D@0.35 at ERA Lab: more than 100 training runs, what worked and what failed.",
 };
 
 const REPO = "https://github.com/Kaiserxr/diver3d-sva";
@@ -75,7 +75,7 @@ const DiverDetectionPage: React.FC = () => (
         <DotChart
           title="Detection score, higher is better"
           rows={progress}
-          max={0.6}
+          max={0.7}
           ticks={[0, 0.2, 0.4, 0.6]}
           format={score}
           note="AP3D@0.35: a detection counts when its 3D box overlaps the true box by at least 0.35 (intersection over union). A perfect score is 1. Mean ± standard deviation over three training runs, on scenes the model never trained on."
@@ -95,6 +95,10 @@ const DiverDetectionPage: React.FC = () => (
               turning them by up to 5°, shifting their height and averaging the model&apos;s
               weights took it to 0.569. Divers within two meters of the sonar, the hardest group,
               went from 0.12 to 0.31.
+            </p>
+            <p>
+              <strong>Letting boxes lean came last.</strong> It failed at first, and fixing it
+              gave my best score so far, 0.650. That story is below.
             </p>
           </Text>
         </div>
@@ -128,10 +132,10 @@ const DiverDetectionPage: React.FC = () => (
         </div>
       </Band>
 
-      <Band id="failure" label="What failed, and why" className={bandClass}>
+      <Band id="failure" label="What failed, and the fix" className={bandClass}>
         <Text>
           <p>
-            My boxes can turn left and right but can&apos;t lean, although divers do. So I let the
+            My first boxes could turn left and right but couldn&apos;t lean, although divers do. So I let the
             model predict the full rotation. The score fell from 0.569 to 0.460.
           </p>
           <p>
@@ -157,9 +161,15 @@ const DiverDetectionPage: React.FC = () => (
             </p>
             <p>
               Two fixes didn&apos;t work. Showing each pose equally often lowered the score to
-              0.410, and straightening the leaning boxes afterwards changed almost nothing. Next
-              I&apos;m testing copy-paste augmentation, which places divers from one scene into
-              another to create new examples.
+              0.410, and straightening the leaning boxes afterwards changed almost nothing.
+            </p>
+            <p>
+              <strong>Copy-paste training did.</strong> It cuts divers out of one scene and places
+              them in another, so the model sees many more examples. I adapted it from another
+              team&apos;s open code and added small tilts. Over three runs the score went from
+              0.460 to 0.650, my best so far, and in the run I checked, the lean error on upright
+              divers fell from 34° to 4°. Several things changed at once, so I can&apos;t say
+              which one mattered most.
             </p>
           </Text>
         </div>

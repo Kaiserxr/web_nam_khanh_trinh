@@ -7,7 +7,7 @@
           "title": "University of South Florida",
           "time": "Expected May 2030",
           "location": "Tampa, FL",
-          "content": ["B.S. in Computer Science. Freshman."]
+          "content": ["B.S. in Computer Science. Freshman. GPA: 4.0/4.0."]
         },
         {
           "title": "Hanoi-Amsterdam High School for the Gifted",
@@ -30,7 +30,7 @@
           "location": "ERA Lab, University of South Florida",
           "content": [
             "Research on 3D sonar detection using point clouds, sparse voxel attention, and fusion architectures.",
-            "Compared pretrained 3D encoders for diver detection; fine-tuning and data augmentation raised the validation score (AP3D@0.35) from 0.349 to about 0.57."
+            "Compared pretrained 3D encoders for diver detection; fine-tuning, data augmentation and a full-rotation head raised the validation score (AP3D@0.35) from 0.349 to 0.650."
           ]
         }
       ]
@@ -52,7 +52,7 @@
           "time": "September 2025",
           "link": "https://ijsrm.net/index.php/ijsrm/article/view/6631",
           "content": [
-            "Published research in IJSRM (International Journal of Scientific Research and Management), September 2025, evaluating five ML algorithms: Random Forest, k-Nearest Neighbors, Naive Bayes, SVM, and Decision Tree to predict hotel booking cancellations.",
+            "Published with six co-authors in IJSRM (International Journal of Scientific Research and Management), September 2025, evaluating five ML algorithms: Random Forest, k-Nearest Neighbors, Naive Bayes, SVM, and Decision Tree to predict hotel booking cancellations.",
             "Trained and tested models on 36,300 customer records (25,000 training, 11,300 testing) using 13 booking features including lead time, average price per room, meal plan type, and prior cancellation history.",
             "Random Forest achieved the highest classification accuracy at 91.0%, outperforming k-NN (82.5%), Naive Bayes (82.0%), SVM (80.0%), and Decision Tree (79.0%)."
           ]
