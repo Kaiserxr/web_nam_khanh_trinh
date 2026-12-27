@@ -12,7 +12,7 @@ import SonarViewer from "./_components/SonarViewer";
 export const metadata: Metadata = {
   title: "Diver Detection in 3D Sonar",
   description:
-    "How Khanh N. Trinh raised a 3D sonar diver detector from 0.315 to 0.569 AP3D@0.35 at ERA Lab: more than 100 training runs, what worked and what failed.",
+    "How Khanh N. Trinh raised a 3D sonar diver detector from 0.315 to 0.650 AP3D@0.35 at ERA Lab: more than 100 training runs, what worked and what failed.",
 };
 
 const REPO = "https://github.com/Kaiserxr/diver3d-sva";
@@ -54,8 +54,8 @@ const DiverDetectionPage: React.FC = () => (
             zero, because they marked cave walls and rocks as people.
           </p>
           <p>
-            <strong>There is little data.</strong> The Diver3D training set has 21 scenes, so a
-            model can memorize them instead of learning what a diver looks like.
+            <strong>There is little data.</strong> The Diver3D training set has only about 20 scenes, so
+            a model can memorize them instead of learning what a diver looks like.
           </p>
           <p>
             <strong>Divers don&apos;t stand still.</strong> A pedestrian is always upright. A
@@ -68,15 +68,14 @@ const DiverDetectionPage: React.FC = () => (
         <Text>
           <p>
             I built a detection head that works directly on the 3D grid, so every model could be
-            tested the same way. Then I changed one thing at a time, over more than 100 training
-            runs.
+            tested the same way. Then I tested ideas one by one, over more than 100 training runs.
           </p>
         </Text>
         <DotChart
           title="Detection score, higher is better"
           rows={progress}
-          max={0.6}
-          ticks={[0, 0.2, 0.4, 0.6]}
+          max={0.8}
+          ticks={[0, 0.2, 0.4, 0.6, 0.8]}
           format={score}
           note="AP3D@0.35: a detection counts when its 3D box overlaps the true box by at least 0.35 (intersection over union). A perfect score is 1. Mean ± standard deviation over three training runs, on scenes the model never trained on."
         />
@@ -96,6 +95,14 @@ const DiverDetectionPage: React.FC = () => (
               weights took it to 0.569. Divers within two meters of the sonar, the hardest group,
               went from 0.12 to 0.31.
             </p>
+            <p>
+              <strong>Fixing a failed idea gave the best score so far: 0.650.</strong> Boxes that
+              can lean made things worse at first. The story is in{" "}
+              <a href="#failure" className={`rounded-sm text-off-black underline underline-offset-4 ${focusRing}`}>
+                what failed, and how I fixed it
+              </a>
+              .
+            </p>
           </Text>
         </div>
       </Band>
@@ -114,7 +121,7 @@ const DiverDetectionPage: React.FC = () => (
           ticks={[0, 0.2, 0.4, 0.6]}
           format={score}
           legend={{ from: "Before", to: "After" }}
-          note="Mean of three runs each. The line through the solid dot is its standard deviation."
+          note="Mean of three runs each. The line through the solid dot is its standard deviation. Measured before the full-rotation and copy-paste step below."
         />
         <div className="mt-8">
           <Text>
@@ -128,11 +135,11 @@ const DiverDetectionPage: React.FC = () => (
         </div>
       </Band>
 
-      <Band id="failure" label="What failed, and why" className={bandClass}>
+      <Band id="failure" label="What failed, and how I fixed it" className={bandClass}>
         <Text>
           <p>
-            My boxes can turn left and right but can&apos;t lean, although divers do. So I let the
-            model predict the full rotation. The score fell from 0.569 to 0.460.
+            At first my boxes could turn left and right but couldn&apos;t lean, although divers do. So
+            I let the model predict the full rotation. The score fell from 0.569 to 0.460.
           </p>
           <p>
             To find out why, I tested that model on scenes it had trained on and on scenes it had
@@ -140,7 +147,7 @@ const DiverDetectionPage: React.FC = () => (
           </p>
         </Text>
         <DotChart
-          title="Share of divers found by the full-rotation model"
+          title="Share of divers found by the full-rotation model, before the fix"
           rows={overfit}
           max={1}
           ticks={[0, 0.25, 0.5, 0.75, 1]}
@@ -157,9 +164,15 @@ const DiverDetectionPage: React.FC = () => (
             </p>
             <p>
               Two fixes didn&apos;t work. Showing each pose equally often lowered the score to
-              0.410, and straightening the leaning boxes afterwards changed almost nothing. Next
-              I&apos;m testing copy-paste augmentation, which places divers from one scene into
-              another to create new examples.
+              0.410, and straightening the leaning boxes afterwards changed almost nothing.
+            </p>
+            <p>
+              <strong>Copy-paste training did.</strong> It cuts divers out of some frames and
+              places them in others, with every pose equally often, so the model sees far more
+              variety. The score rose from 0.460 to 0.650 over three runs, and in a check of one
+              run the lean on upright divers fell from 34° to 4°. I adapted the code from another
+              team, APC_TDC, and changed several things in the recipe at once, so I can&apos;t
+              credit copy-paste alone.
             </p>
           </Text>
         </div>

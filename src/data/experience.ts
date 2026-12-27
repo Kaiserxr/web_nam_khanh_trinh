@@ -21,9 +21,9 @@ export const experiences: Experience[] = [
       "",
     techStack: ["3D Sonar Detection", "Point Clouds", "Sparse Voxel Attention", "Fusion Architectures", "Deep Learning"],
     bulletPoints: [
-      "Compare pretrained 3D encoders for detecting divers in sparse sonar point clouds, building on OpenPCDet.",
-      "Raised the validation score (AP3D@0.35) from 0.349 to about 0.57 by fine-tuning a pretrained encoder and adding data augmentation and weight averaging.",
-      "Repeat main comparisons across three random seeds and log every result, including the ideas that failed.",
+      "Raised the 3D diver-detection score on sparse sonar point clouds from 0.349 to 0.650 AP3D@0.35 (validation, mean of 3 seeds) with a pretrained transformer encoder, a custom 3D detection head and data augmentation.",
+      "Compared 5 pretrained 3D encoders over 3 seeds each and found a 9.3M-parameter model that ties with a 108M one while training in 3 hours instead of 10.",
+      "Traced a failing rotation head to overfitting (99% of divers found in training frames, 66% in validation) and lifted its score from 0.460 to 0.650 with a copy-paste training recipe.",
     ],
     logo: "/logos/era-lab.png",
     link: { href: "/portfolio/diver-detection", label: "See the research" },
@@ -64,7 +64,7 @@ export const experiences: Experience[] = [
     company: "Hanoi-Amsterdam High School for the Gifted",
     description:
       "Built computer-vision and machine-learning projects that won three international Gold Medals in Singapore, Korea, and Croatia.",
-    techStack: ["Python", "Ultralytics YOLO", "Computer Vision", "Object Detection", "Arduino", "Raspberry Pi"],
+    techStack: ["Python", "Ultralytics YOLO", "Computer Vision", "Object Detection", "Arduino"],
     bulletPoints: [
       "Diabetic Retinopathy Detection: ML pipeline for retinal fundus images; Gold Medal, Advanced Innovation Global Competition, Singapore (May 2025).",
       "AI-Activated Robotic Arm (team of four): object detection driving an arm for people with limited hand function; Gold Medal, World Invention Creativity Olympic and Conference, Korea (July 2025).",

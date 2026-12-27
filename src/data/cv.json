@@ -30,7 +30,9 @@
           "location": "ERA Lab, University of South Florida",
           "content": [
             "Research on 3D sonar detection using point clouds, sparse voxel attention, and fusion architectures.",
-            "Compared pretrained 3D encoders for diver detection; fine-tuning and data augmentation raised the validation score (AP3D@0.35) from 0.349 to about 0.57."
+            "Raised the 3D diver-detection score on sparse sonar point clouds from 0.349 to 0.650 AP3D@0.35 (validation, mean of 3 seeds) with a pretrained transformer encoder, a custom 3D detection head and data augmentation.",
+            "Compared 5 pretrained 3D encoders over 3 seeds each and found a 9.3M-parameter model that ties with a 108M one while training in 3 hours instead of 10.",
+            "Traced a failing rotation head to overfitting (99% of divers found in training frames, 66% in validation) and lifted its score from 0.460 to 0.650 with a copy-paste training recipe."
           ]
         }
       ]
@@ -38,6 +40,38 @@
     {
       "title": "Projects",
       "subsections": [
+        {
+          "title": "LeetCode Practice Tracker",
+          "time": "December 2026",
+          "link": "https://github.com/Kaiserxr/leetcode-femme-soule-theme",
+          "content": [
+            "Built a Chrome extension (about 2,500 lines, no framework) that reads a full LeetCode history and ranks which topics to practice next.",
+            "Designed a 0–100 mastery score from difficulty, tries and recency, weighted for interviews or contests.",
+            "Replaced one-by-one page loads (about 4 seconds for 400 problems) with parallel requests and caching.",
+            "Added keyboard access, screen-reader announcements and reduced-motion support."
+          ]
+        },
+        {
+          "title": "Flympics (team project)",
+          "time": "October – November 2026",
+          "link": "https://flympics.vercel.app",
+          "content": [
+            "Built two of the events for a neural network wired from a real fruit-fly connectome (135 neurons, 2,770 connections).",
+            "Trained it with an evolution strategy: archery rose from 41.4 to 55.0 out of 60 over 100 unseen wind conditions.",
+            "Found that training on the score alone got stuck, so added a first stage that imitates a rule-based player; the trained steeplechase fly clears all 12 barriers.",
+            "Tested which neurons matter by removing chosen ones and comparing against 50 random removals."
+          ]
+        },
+        {
+          "title": "Idea Miner",
+          "time": "December 2026",
+          "link": "https://github.com/Kaiserxr/idea-miner",
+          "content": [
+            "Built a pipeline that invents app ideas with a local LLM, searches the web, App Store, GitHub and Hacker News, and judges whether each idea already exists.",
+            "Added guardrails: the model must describe a result before judging it, and a match needs proof in the text.",
+            "Checked the judge on 12 cases with known answers (11 correct); ideas are marked unchecked when web search fails."
+          ]
+        },
         {
           "title": "Diabetic Retinopathy Detection Using Machine Learning",
           "time": "2025 – May 2025",
@@ -99,11 +133,11 @@
         {
           "title": "Technical Skills",
           "content": [
-            "Programming Languages: Python, C++, JavaScript/TypeScript, HTML5, CSS, SQL",
-            "Machine Learning and AI: LangChain, NumPy, Pandas, Matplotlib, Seaborn, scikit-learn, PyTorch, TensorFlow, Ultralytics YOLO",
-            "Web/Mobile Technologies: Node.js, Vite.js, Express.js, React.js, FastAPI, React Native, Flask, Next.js, Tailwind CSS, SwiftUI",
-            "Tools: Git/GitHub",
-            "Technical: Machine Learning, Computer Vision, Object Detection, AI Algorithm Design, Hardware Prototyping, Arduino, Raspberry Pi, Sensor Modules"
+            "Programming Languages: Python, C++, JavaScript/TypeScript, HTML5, CSS",
+            "Machine Learning and AI: NumPy, Pandas, Matplotlib, scikit-learn, PyTorch, Ultralytics YOLO, OpenPCDet",
+            "Web: React.js, Next.js, Tailwind CSS",
+            "Tools: Git/GitHub, Linux, pytest",
+            "Technical: Machine Learning, Computer Vision, Object Detection, AI Algorithm Design, Hardware Prototyping, Arduino, Sensor Modules"
           ]
         },
         {

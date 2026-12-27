@@ -14,7 +14,7 @@ export interface FeaturedWork {
   // The result: an award, a publication, or your current role.
   outcome: string;
   // What kind of outcome, which picks the small icon next to it.
-  outcomeKind: "award" | "publication" | "current";
+  outcomeKind: "award" | "publication" | "current" | "project";
   // Hard numbers worth scanning for. Optional, keep to 1–2.
   metrics?: string[];
   // Tools used. Optional.
@@ -33,12 +33,43 @@ export const featuredWork: FeaturedWork[] = [
     place: "ERA Lab",
     title: "Diver Detection in 3D Sonar",
     description:
-      "Comparing pretrained 3D encoders for finding divers in sparse sonar point clouds. Fine-tuning and data augmentation raised the validation score (AP3D@0.35) from 0.349 to about 0.57.",
+      "Finding divers in sparse sonar point clouds. A pretrained transformer encoder, a custom 3D detection head and data augmentation raised the score from 0.349 to 0.650 AP3D@0.35 (validation, mean of 3 seeds).",
     outcome: "Undergraduate Research Assistant, ERA Lab, USF",
     outcomeKind: "current",
     tools: ["PyTorch", "OpenPCDet", "Point Clouds", "Transformers"],
     photo: { src: "/diver/sonar-tilted.png", alt: "3D sonar points with a diver leaning forward, picked out in orange", wide: true },
     link: { href: "/portfolio/diver-detection", label: "See the research" },
+  },
+  {
+    date: "Dec 2026",
+    title: "LeetCode Practice Tracker",
+    description:
+      "A Chrome extension that reads a full LeetCode history and ranks which topics to practice next, using a 0–100 mastery score from difficulty, tries and recency.",
+    outcome: "Personal project, about 2,500 lines with no framework",
+    outcomeKind: "project",
+    tools: ["JavaScript", "GraphQL", "Chrome Extensions"],
+    link: { href: "/portfolio#leetcode-tracker", label: "See the project" },
+  },
+  {
+    date: "Oct – Nov 2026",
+    title: "Flympics",
+    description:
+      "Olympic events played by a neural network wired from a real fruit-fly connectome. I built two of the events and trained the fly with an evolution strategy: archery rose from 41.4 to 55.0 out of 60 over 100 unseen wind conditions.",
+    outcome: "Team project",
+    outcomeKind: "project",
+    tools: ["Python", "NumPy", "pytest"],
+    photo: { src: "/portfolio/flympics-steeplechase.jpg", alt: "3D fruit flies racing on a red track, with the trained fly labelled", focus: "0% 50%", wide: true },
+    link: { href: "/portfolio#flympics", label: "See the project" },
+  },
+  {
+    date: "Dec 2026",
+    title: "Idea Miner",
+    description:
+      "A pipeline that invents app ideas with a local LLM, searches the web, App Store, GitHub and Hacker News, and judges whether each idea already exists.",
+    outcome: "Personal project",
+    outcomeKind: "project",
+    tools: ["Python", "Ollama"],
+    link: { href: "/portfolio#idea-miner", label: "See the project" },
   },
   {
     date: "Sep 2025",

@@ -45,9 +45,9 @@ export const portfolio: PortfolioProject[] = [
     summary:
       "Finding divers in sparse 3D sonar point clouds. I compare 3D encoders on the Diver3D dataset to learn which one works best and whether pretraining on other sensors helps.",
     points: [
-      "Fine-tuning a pretrained transformer encoder, then adding data augmentation and weight averaging, raised validation AP3D@0.35 from 0.349 (the best earlier model) to about 0.57.",
-      "Compared more than 100 training runs. Five pretrained encoders got the same recipe and three seeds each, and a 37M-parameter model tied with a 108M one.",
-      "Traced a failed idea to its cause: a full-rotation box head found 99% of divers in training frames but only 66% in validation, so it was overfitting.",
+      "Raised the 3D diver-detection score on sparse sonar point clouds from 0.349 to 0.650 AP3D@0.35 (validation, mean of 3 seeds) with a pretrained transformer encoder, a custom 3D detection head and data augmentation.",
+      "Compared 5 pretrained 3D encoders over 3 seeds each and found a 9.3M-parameter model that ties with a 108M one while training in 3 hours instead of 10.",
+      "Traced a failing rotation head to overfitting (99% of divers found in training frames, 66% in validation) and lifted its score from 0.460 to 0.650 with a copy-paste training recipe.",
       "Next: fusing my sonar model with a teammate's camera model built on DINOv3.",
     ],
     tools: ["Python", "PyTorch", "OpenPCDet", "Point Clouds", "Transformers"],
@@ -72,10 +72,27 @@ export const portfolio: PortfolioProject[] = [
         { label: "Sparse convolution baseline", value: "0.315 ± 0.035" },
         { label: "Dense convolution", value: "0.349 ± 0.013" },
         { label: "Pretrained encoder", value: "0.434 ± 0.028" },
-        { label: "Same encoder, with augmentation and weight averaging", value: "0.569 ± 0.011", best: true },
+        { label: "Same encoder, with augmentation and weight averaging", value: "0.569 ± 0.011" },
+        { label: "Same encoder, with full-rotation boxes and copy-paste training", value: "0.650 ± 0.009", best: true },
       ],
       note: "Mean ± standard deviation over three seeds on the validation split. Not test-set results.",
     },
+  },
+  {
+    id: "leetcode-tracker",
+    title: "LeetCode Practice Tracker",
+    date: "Dec 2026",
+    context: "Personal project",
+    summary:
+      "A Chrome extension that works out which topics to practice next. It also restyles LeetCode with a fan theme.",
+    points: [
+      "Built a Chrome extension (about 2,500 lines, no framework) that reads a full LeetCode history and ranks which topics to practice next.",
+      "Designed a 0–100 mastery score from difficulty, tries and recency, weighted for interviews or contests.",
+      "Replaced one-by-one page loads (about 4 seconds for 400 problems) with parallel requests and caching.",
+      "Added keyboard access, screen-reader announcements and reduced-motion support.",
+    ],
+    tools: ["JavaScript", "GraphQL", "Chrome Extensions"],
+    links: [{ href: "https://github.com/Kaiserxr/leetcode-femme-soule-theme", label: "Code" }],
   },
   {
     id: "flympics",
@@ -86,10 +103,11 @@ export const portfolio: PortfolioProject[] = [
       "Virtual Olympic events played by a neural network wired from a real fruit-fly connectome: 135 neurons and 2,770 connections.",
     points: [
       "Built the Archery and Steeplechase events and trained the fly's inputs and outputs for both with an evolution strategy, leaving its wiring untouched.",
+      "Found that training on the score alone got stuck, so added a first stage that imitates a rule-based player.",
       "The trained steeplechase fly clears all 12 barriers in 141.0 seconds, though it splashes in all four water pits. The untrained one stops after about 3 of the 600 body lengths.",
       "Wrote the ablation experiment, which removes chosen neurons and compares the effect with 50 random removals.",
     ],
-    tools: ["Python", "NumPy", "SciPy", "Evolution Strategies"],
+    tools: ["Python", "NumPy", "SciPy", "pytest", "Evolution Strategies"],
     links: [
       { href: "https://flympics.vercel.app", label: "Run the fly" },
       { href: "https://github.com/bekhruzmd/flympics", label: "Team code" },
@@ -111,6 +129,21 @@ export const portfolio: PortfolioProject[] = [
       ],
       note: "Averaged over 100 wind conditions not used in training. A teammate later tuned the connections too, reaching 58.4.",
     },
+  },
+  {
+    id: "idea-miner",
+    title: "Idea Miner",
+    date: "Dec 2026",
+    context: "Personal project",
+    summary:
+      "Invents app ideas with a language model running on your own computer, then checks whether each one already exists.",
+    points: [
+      "Built a pipeline that invents app ideas with a local LLM, searches the web, App Store, GitHub and Hacker News, and judges whether each idea already exists.",
+      "Added guardrails: the model must describe a result before judging it, and a match needs proof in the text.",
+      "Checked the judge on 12 cases with known answers (11 correct); ideas are marked unchecked when web search fails.",
+    ],
+    tools: ["Python", "Ollama (local LLM)"],
+    links: [{ href: "https://github.com/Kaiserxr/idea-miner", label: "Code" }],
   },
   {
     id: "code-switching",
@@ -154,28 +187,12 @@ export interface SmallProject {
 
 export const smallProjects: SmallProject[] = [
   {
-    title: "LeetCode theme and practice tracker",
-    date: "Dec 2026",
-    summary:
-      "A Chrome extension that restyles LeetCode and scores your mastery of each topic by difficulty, clean solves and how recent they are, then ranks what to practice next.",
-    tools: ["JavaScript", "CSS", "GraphQL"],
-    links: [{ href: "https://github.com/Kaiserxr/leetcode-femme-soule-theme", label: "Code" }],
-  },
-  {
     title: "Cursor Switcher",
     date: "Dec 2026",
     summary:
       "A Windows tool that switches mouse cursor packs in one click. It reads the animated cursor format directly, so it can turn a moving pack into a still one.",
     tools: ["PowerShell", "WinForms"],
     links: [{ href: "https://github.com/Kaiserxr/cursor-switcher", label: "Code" }],
-  },
-  {
-    title: "Idea Miner",
-    date: "Dec 2026",
-    summary:
-      "Invents project ideas with a language model running on your own computer, searches the web, GitHub and the App Store for each one, and has the model judge whether it already exists.",
-    tools: ["Python", "Ollama"],
-    links: [{ href: "https://github.com/Kaiserxr/idea-miner", label: "Code" }],
   },
   {
     title: "Advent of Code 2026",

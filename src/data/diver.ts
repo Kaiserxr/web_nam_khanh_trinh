@@ -69,7 +69,8 @@ export const progress: ChartRow[] = [
   { label: "Dense convolution", detail: "Best of the first pipeline", to: 0.349, std: 0.013 },
   { label: "Transformer from scratch", detail: "Utonia-small, my 3D head", to: 0.328, std: 0.005 },
   { label: "Same model, pretrained", detail: "Learned from other 3D data first", to: 0.434, std: 0.028 },
-  { label: "With the new training recipe", detail: "Augmentation and weight averaging", to: 0.569, std: 0.011, highlight: true },
+  { label: "With the new training recipe", detail: "Augmentation and weight averaging", to: 0.569, std: 0.011 },
+  { label: "With full rotation and copy-paste", detail: "Best model so far", to: 0.65, std: 0.009, highlight: true },
 ];
 
 export const encoders: ChartRow[] = [

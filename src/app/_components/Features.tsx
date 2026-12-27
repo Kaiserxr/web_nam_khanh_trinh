@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Medal, BookOpen, Radar, type LucideIcon } from "lucide-react";
+import { Medal, BookOpen, Code2, Radar, type LucideIcon } from "lucide-react";
 import { ArrowRightIcon } from "@radix-ui/react-icons";
 import { featuredWork, type FeaturedWork } from "@/data/featured";
 import SourceLink from "@/components/SourceLink";
@@ -10,6 +10,7 @@ const outcomeIcon: Record<FeaturedWork["outcomeKind"], LucideIcon> = {
   award: Medal,
   publication: BookOpen,
   current: Radar,
+  project: Code2,
 };
 
 const SelectedWork: React.FC = () => {
