@@ -63,13 +63,13 @@
           ]
         },
         {
-          "title": "Idea Miner",
-          "time": "December 2026",
-          "link": "https://github.com/Kaiserxr/idea-miner",
+          "title": "Vietnamese–English Language Tagger",
+          "time": "November – December 2026",
+          "link": "https://huggingface.co/spaces/Kaiserxr/codeswitch-tagger",
           "content": [
-            "Built a pipeline that invents app ideas with a local LLM, searches the web, App Store, GitHub and Hacker News, and judges whether each idea already exists.",
-            "Added guardrails: the model must describe a result before judging it, and a match needs proof in the text.",
-            "Checked the judge on 12 cases with known answers (11 correct); ideas are marked unchecked when web search fails."
+            "Hand-labeled 381 public comments to train and test logistic regression on letter chunks and nearby words.",
+            "Raised English-word recall from 64% to 93% with better data; 99.3% word accuracy on 245 unseen comments.",
+            "Released a live in-browser demo and published the word-level labels as an open dataset on Hugging Face."
           ]
         },
         {

@@ -62,14 +62,15 @@ export const featuredWork: FeaturedWork[] = [
     link: { href: "/portfolio#flympics", label: "See the project" },
   },
   {
-    date: "Dec 2026",
-    title: "Idea Miner",
+    date: "Nov – Dec 2026",
+    title: "Vietnamese–English Language Tagger",
     description:
-      "A pipeline that invents app ideas with a local LLM, searches the web, App Store, GitHub and Hacker News, and judges whether each idea already exists.",
-    outcome: "Personal project",
+      "Labels each word in a mixed sentence as Vietnamese or English, using logistic regression on letter chunks and nearby words. I hand-labeled 381 public comments to train and test it.",
+    outcome: "Personal project, with a live demo and open labels",
     outcomeKind: "project",
-    tools: ["Python", "Ollama"],
-    link: { href: "/portfolio#idea-miner", label: "See the project" },
+    metrics: ["99.3% word accuracy", "245 unseen comments"],
+    tools: ["Python", "scikit-learn"],
+    link: { href: "/portfolio#code-switching", label: "See the project" },
   },
   {
     date: "Sep 2025",

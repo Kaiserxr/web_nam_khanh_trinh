@@ -131,27 +131,12 @@ export const portfolio: PortfolioProject[] = [
     },
   },
   {
-    id: "idea-miner",
-    title: "Idea Miner",
-    date: "Dec 2026",
-    context: "Personal project",
-    summary:
-      "Invents app ideas with a language model running on your own computer, then checks whether each one already exists.",
-    points: [
-      "Built a pipeline that invents app ideas with a local LLM, searches the web, App Store, GitHub and Hacker News, and judges whether each idea already exists.",
-      "Added guardrails: the model must describe a result before judging it, and a match needs proof in the text.",
-      "Checked the judge on 12 cases with known answers (11 correct); ideas are marked unchecked when web search fails.",
-    ],
-    tools: ["Python", "Ollama (local LLM)"],
-    links: [{ href: "https://github.com/Kaiserxr/idea-miner", label: "Code" }],
-  },
-  {
     id: "code-switching",
-    title: "Vietnamese–English Code-Switching Tagger",
+    title: "Vietnamese–English Language Tagger",
     date: "Nov – Dec 2026",
     context: "Personal project",
     summary:
-      "Vietnamese speakers often mix in English and skip the accent marks when they type. This small model labels each word in a sentence as Vietnamese, English or other, and runs in your browser.",
+      "Vietnamese speakers often mix in English and skip the accent marks when they type. This small model looks at letter chunks and nearby words to label each word as Vietnamese, English or other, and runs in your browser.",
     points: [
       "Hand-labeled every word in 381 real Facebook comments from UIT-VSMEC, a public dataset, and published the labels.",
       "On an earlier test of 116 comments, a simple word-list rule found more English than my model. 21 of the model's 44 misses were the word \"video\", which was labeled wrong in the training data.",
