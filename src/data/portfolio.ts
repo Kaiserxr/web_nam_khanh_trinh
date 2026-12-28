@@ -148,17 +148,32 @@ export const portfolio: PortfolioProject[] = [
   {
     id: "code-switching",
     title: "Vietnamese–English Code-Switching Tagger",
-    date: "Nov 2026",
-    context: "Capstone project, CAI 1000",
+    date: "Nov – Dec 2026",
+    context: "Personal project",
     summary:
-      "Vietnamese speakers often mix in English and skip the accent marks when they type. This model labels each word in a sentence as Vietnamese or English.",
+      "Vietnamese speakers often mix in English and skip the accent marks when they type. This small model labels each word in a sentence as Vietnamese, English or other, and runs in your browser.",
     points: [
-      "The first version dropped to 83.8% on accent-free text. Adding a feature for common English words brought it to 93.9%.",
-      "It scores 94.8% on accented text from CanVEC, a sample of real family conversations (592 scored words), using 155 training sentences.",
-      "On my own 20 accent-free chat sentences, accuracy went from 81.6% to 98.6%.",
+      "Hand-labeled every word in 381 real Facebook comments from UIT-VSMEC, a public dataset, and published the labels.",
+      "On an earlier test of 116 comments, a simple word-list rule found more English than my model. 21 of the model's 44 misses were the word \"video\", which was labeled wrong in the training data.",
+      "Fixed two training labels and added 136 of the hand-labeled comments. On 245 comments it had never seen, the share of English words found rose from 64.2% to 93.0%.",
+      "Claude (generative AI) wrote most of the code and drafted the first training sentences. I labeled the real comments and approved the label corrections it suggested.",
     ],
-    tools: ["Python", "scikit-learn", "Logistic Regression", "Jupyter"],
-    links: [{ href: "https://github.com/Kaiserxr/Codeswitch-vn", label: "Code" }],
+    tools: ["Python", "scikit-learn", "Logistic Regression", "JavaScript"],
+    links: [
+      { href: "https://huggingface.co/spaces/Kaiserxr/codeswitch-tagger", label: "Try the demo" },
+      { href: "https://github.com/Kaiserxr/Codeswitch-vn", label: "Code" },
+      { href: "https://huggingface.co/datasets/Kaiserxr/vi-en-codeswitch-labels", label: "Labels" },
+    ],
+    results: {
+      caption: "Words labeled correctly, 245 unseen comments",
+      rows: [
+        { label: "Always answering Vietnamese", value: "91.6%" },
+        { label: "Revision 2", value: "96.6%" },
+        { label: "Word-list rule, no training", value: "97.4%" },
+        { label: "Revision 3", value: "99.3%", best: true },
+      ],
+      note: "Scored once. The demo runs Revision 4, which adds chat shorthand and has no unseen test yet. Training and test comments come from the same dataset, labeled by one person.",
+    },
     example: {
       caption: "Example output, English words underlined",
       words: [

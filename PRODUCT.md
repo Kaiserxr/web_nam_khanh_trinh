@@ -52,7 +52,7 @@ A Computer Science student focused on AI, whose record predates college and is e
 - Experience timeline (`src/data/experience.ts`, entries may carry an optional `logo`): ERA Lab Research Assistant, SCP Technical Lead, IJSRM publication, 2025 AI & robotics projects with Gold Medals.
 - Photos in `public/moments/`: the three medal events, SOS Children's Village, Science Fair 2024, the high-school chess and astronomy clubs, plus SCP and USF logos. Khanh is the presenter in the SCP workshop photo: the first workshop Khanh led, not the club's first. Gold certificates in `public/certificates/`. The WICO award was won by a team of four; say so.
 - Do not publish from the owner's photo folder: certificates showing a birth date or home address, or close-ups of children.
-- GitHub repos behind the portfolio: `diver3d-sva` (validation results in `docs/RESULTS.md`), `flympics` (team fork; Khanh built Archery, Steeplechase and the ablation experiment), `Codeswitch-vn`.
+- GitHub repos behind the portfolio: `diver3d-sva` (validation results in `docs/RESULTS.md`), `flympics` (team fork; Khanh built Archery, Steeplechase and the ablation experiment), `Codeswitch-vn` (a personal project: do not call it a capstone or coursework; say that Claude wrote most of the code; 99.3% belongs to Revision 3, not to the demo, which runs Revision 4).
 - Socials: GitHub (Kaiserxr), LinkedIn.
 - Absent, and must not be fabricated: testimonials, employer references, project screenshots or demos, metrics beyond those in the CV data, internship history.
 
